@@ -19,6 +19,7 @@ from rtc_control_tower import __version__
 from rtc_control_tower.config import get_settings
 from rtc_control_tower.ui import render_pilot_tab, render_public_demo_tab
 from rtc_control_tower.ui import runtime as ui_runtime
+from rtc_control_tower.ui import theme as ui_theme
 from rtc_control_tower.ui.theme import apply_tax_tech_theme, render_brand_header
 
 
@@ -58,6 +59,9 @@ def render_app() -> None:
     )
 
     with st.sidebar:
+        profile_renderer = getattr(ui_theme, "render_sidebar_profile", None)
+        if callable(profile_renderer):
+            profile_renderer()
         st.markdown("### Princípios do RTC Control Tower")
         st.markdown(
             "- **Determinístico:** regras e referências oficiais versionadas (RFB 1.7.3).\n"

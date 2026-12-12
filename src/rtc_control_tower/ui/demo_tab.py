@@ -1,4 +1,4 @@
-"""Aba da Demonstração Pública — exclusivamente dados sintéticos fixos (sem upload anônimo e sem Grok)."""
+"""Aba da Demonstração Pública — exclusivamente dados sintéticos fixos (100% determinístico, sem upload anônimo)."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ def render_public_demo_tab() -> None:
     st.info(
         "Esta demonstração utiliza um conjunto fixo de **24 produtos conferidos (anonimizados)** de varejo "
         "(limite máximo de 30 produtos na demo pública), cobrindo alíquota zero, redução de 60%, tributação integral, "
-        "divergências de cadastro e nuances de finalidade/NCM. **Não aceita upload anônimo** e **não utiliza IA (Grok)**."
+        "divergências de cadastro e nuances de finalidade/NCM. **100% determinístico** sobre a base oficial RFB 1.7.3 e **sem upload anônimo**."
     )
 
     try:

@@ -5,6 +5,9 @@ from __future__ import annotations
 import streamlit as st
 
 PORTFOLIO_URL = "https://darlansandro.com.br/"
+ARTICLE_URL = "https://darlansandro.com.br/projeto_rtc_control_tower-pt.html"
+GITHUB_URL = "https://github.com/DarlanSandro/RTC-Control-Tower"
+PROFILE_PHOTO_URL = "https://darlansandro.com.br/darlan-perfil.png"
 
 _TAX_TECH_CSS = """
 <style>
@@ -179,6 +182,82 @@ code {
     font-family: 'JetBrains Mono', monospace !important;
     color: var(--tt-accent) !important;
 }
+
+/* Card de perfil no topo da Sidebar */
+.tt-profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.05rem 0.9rem 0.95rem 0.9rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(160deg, rgba(17, 34, 64, 0.92) 0%, rgba(7, 17, 31, 0.95) 100%);
+    border: 1px solid rgba(94, 242, 194, 0.28);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(94, 242, 194, 0.12);
+}
+
+.tt-profile-avatar-wrap {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    padding: 2.5px;
+    background: linear-gradient(135deg, #5EF2C2 0%, #1E3554 100%);
+    box-shadow: 0 0 18px rgba(94, 242, 194, 0.28);
+    margin-bottom: 0.65rem;
+}
+
+.tt-profile-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    background: #07111F;
+}
+
+.tt-profile-name {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #F8FAFC;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+}
+
+.tt-profile-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--tt-accent);
+    margin-top: 0.2rem;
+    letter-spacing: 0.01em;
+}
+
+.tt-profile-links {
+    display: flex;
+    gap: 0.45rem;
+    margin-top: 0.7rem;
+    width: 100%;
+    justify-content: center;
+}
+
+.tt-profile-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: #E2E8F0 !important;
+    text-decoration: none !important;
+    padding: 0.26rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid rgba(94, 242, 194, 0.32);
+    background: rgba(94, 242, 194, 0.06);
+    transition: all 0.18s ease;
+}
+
+.tt-profile-btn:hover {
+    color: #07111F !important;
+    background: var(--tt-accent);
+    border-color: var(--tt-accent);
+}
 </style>
 """
 
@@ -201,6 +280,26 @@ def render_brand_header() -> None:
             <a class="tt-portfolio-link" href="{PORTFOLIO_URL}" target="_blank" rel="noopener noreferrer">
                 ← darlansandro.com.br
             </a>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_sidebar_profile() -> None:
+    """Renderiza card harmonioso de autoria no topo esquerdo (sidebar) com foto oficial."""
+    st.markdown(
+        f"""
+        <div class="tt-profile-card">
+            <div class="tt-profile-avatar-wrap">
+                <img class="tt-profile-avatar" src="{PROFILE_PHOTO_URL}" alt="Darlan Sandro" />
+            </div>
+            <div class="tt-profile-name">Darlan Sandro</div>
+            <div class="tt-profile-role">Tax Intelligence &amp; Data Analytics</div>
+            <div class="tt-profile-links">
+                <a class="tt-profile-btn" href="{ARTICLE_URL}" target="_blank" rel="noopener noreferrer">Artigo ↗</a>
+                <a class="tt-profile-btn" href="{GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
