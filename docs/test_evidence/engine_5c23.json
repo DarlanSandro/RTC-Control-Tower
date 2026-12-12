@@ -1,0 +1,330 @@
+{
+  "etapa": "5C.2.3",
+  "titulo": "Refinamento das Condições Regulatórias e do Ciclo de Vida do Diferimento",
+  "release_oficial": {
+    "release_id": "9",
+    "source_tag": "1.7.3",
+    "source_commit_sha": "354241487cc78173aa4836084b4a29c4da29d353",
+    "sqlite_sha256": "2106EFF0E4FBAAC61BEE183A1F3A00914FE07BAACC2D361F091F8C794439CD52"
+  },
+  "data_referencia": "2026-06-01",
+  "nota_metodologica": "Cenários com cenario_simulado_para_teste=True utilizam contexto operacional sintético para validar o comportamento determinístico do motor contra a base oficial 1.7.3 (read-only). Não representam parecer jurídico nem cálculo tributário.",
+  "distincao_normativa": {
+    "regras_confirmadas_no_texto_legal": [
+      "Art. 138, caput e § 1º (LC 214/2025): exigência de registro no MAPA ('quando exigido') expressamente vinculada à redução de 60% (CLTR_ID=49 / 200038).",
+      "Art. 138, § 2º, I e II (LC 214/2025): quatro hipóteses alternativas de diferimento (Ramos A, B, C e D) para CLTR_ID=98 / 515001.",
+      "Art. 138, § 5º, I e II (LC 214/2025): eventos de encerramento do diferimento aplicáveis às alíneas 'a' (Ramos A e C), incluindo operação posterior não diferida (§ 5º, I) e ausência de documento fiscal (§ 5º, II).",
+      "Art. 138, § 9º, I (LC 214/2025): encerramento aplicável às alíneas 'b' (Ramos B e D) mediante redução dos créditos presumidos do art. 168, § 3º; inciso II do § 9º foi vetado pela Presidência da República com veto mantido pelo Congresso Nacional."
+    ],
+    "interpretacoes_pendentes_de_validacao_juridica_ou_regulamentar": [
+      "Extensão eventual da exigência de registro no MAPA (Art. 138, § 1º) às hipóteses de diferimento do Art. 138, § 2º (CONDICAO_REGULATORIA_DIFERIMENTO mantida sem bloqueio automático).",
+      "Lista exaustiva de quais categorias/itens do Anexo IX exigem efetivamente registro ativo no MAPA segundo regulamento setorial.",
+      "Detalhamento infralegal sobre os efeitos práticos da manutenção do veto ao Art. 138, § 9º, II e operacionalização do ajuste de créditos presumidos no art. 168, § 3º."
+    ]
+  },
+  "cenarios_executados": [
+    {
+      "scenario_id": "T1_200038_MAPA_EXIGIDO_E_CONFIRMADO",
+      "descricao": "200038 (CLTR_ID=49) com registro MAPA exigido e confirmado (Art. 138, § 1º).",
+      "cenario_simulado_para_teste": true,
+      "resumo": {
+        "cod_produto": "5C23-T1",
+        "ncm_informado": "10063021",
+        "target_cltr_id": 49,
+        "cltr_cd": "200038",
+        "cst": "200",
+        "validacao_tecnica_receita": "ACEITA",
+        "resultado_classificacao": "VALIDADO",
+        "categoria_relatorio": "VALIDADO_COM_EVIDENCIA_DOCUMENTAL",
+        "condicoes_regulatorias_mapa": [
+          {
+            "condition_id": "CONDICAO_REGISTRO_MAPA_REDUCAO_60",
+            "escopo_condicao": "REGULATORIO",
+            "estado": "SATISFEITA",
+            "justificativa": "Registro ativo no MAPA informado como atendido."
+          }
+        ],
+        "justificativa_global": "Todas as condições legais necessárias foram atendidas com evidência documental."
+      }
+    },
+    {
+      "scenario_id": "T2_200038_MAPA_NAO_EXIGIDO",
+      "descricao": "200038 (CLTR_ID=49) quando registro MAPA não é exigido para a categoria.",
+      "cenario_simulado_para_teste": true,
+      "resumo": {
+        "cod_produto": "5C23-T2",
+        "ncm_informado": "10063021",
+        "target_cltr_id": 49,
+        "cltr_cd": "200038",
+        "cst": "200",
+        "validacao_tecnica_receita": "ACEITA",
+        "resultado_classificacao": "VALIDADO",
+        "categoria_relatorio": "VALIDADO_COM_EVIDENCIA_DOCUMENTAL",
+        "condicoes_regulatorias_mapa": [
+          {
+            "condition_id": "CONDICAO_REGISTRO_MAPA_REDUCAO_60",
+            "escopo_condicao": "REGULATORIO",
+            "estado": "NAO_APLICAVEL",
+            "justificativa": "Registro no MAPA informado como não exigido para esta categoria de insumo."
+          }
+        ],
+        "justificativa_global": "Todas as condições legais necessárias foram atendidas com evidência documental."
+      }
+    },
+    {
+      "scenario_id": "T3_200038_MAPA_INDETERMINADO",
+      "descricao": "200038 (CLTR_ID=49) sem informação sobre exigibilidade de registro MAPA.",
+      "cenario_simulado_para_teste": true,
+      "resumo": {
+        "cod_produto": "5C23-T3",
+        "ncm_informado": "10063021",
+        "target_cltr_id": 49,
+        "cltr_cd": "200038",
+        "cst": "200",
+        "validacao_tecnica_receita": "ACEITA",
+        "resultado_classificacao": "PENDENTE",
+        "categoria_relatorio": "PENDENTE_DE_INFORMACAO",
+        "condicoes_regulatorias_mapa": [
+          {
+            "condition_id": "CONDICAO_REGISTRO_MAPA_REDUCAO_60",
+            "escopo_condicao": "REGULATORIO",
+            "estado": "INFORMACAO_INSUFICIENTE",
+            "justificativa": "Não foi informado se a categoria do insumo exige registro no MAPA ('quando exigido', Art. 138, § 1º). Ausência de comprovante não implica inexistência de registro nem exigibilidade automática."
+          }
+        ],
+        "justificativa_global": "Permanece PENDENTE: condições sem comprovação ou não implementadas (CONDICAO_REGISTRO_MAPA_REDUCAO_60)."
+      }
+    },
+    {
+      "scenario_id": "T4_515001_SEM_MAPA_NAO_BLOQUEIA",
+      "descricao": "515001 (CLTR_ID=98) sem informação de MAPA: não transporta bloqueio do § 1º.",
+      "cenario_simulado_para_teste": true,
+      "resumo": {
+        "cod_produto": "5C23-T4",
+        "ncm_informado": "10063021",
+        "target_cltr_id": 98,
+        "cltr_cd": "515001",
+        "cst": "515",
+        "validacao_tecnica_receita": "ACEITA",
+        "resultado_classificacao": "VALIDADO",
+        "categoria_relatorio": "VALIDADO_COM_EVIDENCIA_DOCUMENTAL",
+        "condicoes_regulatorias_mapa": [
+          {
+            "condition_id": "CONDICAO_REGULATORIA_DIFERIMENTO",
+            "escopo_condicao": "REGULATORIO",
+            "estado": "NAO_APLICAVEL",
+            "justificativa": "O Art. 138, § 1º vincula expressamente o registro no MAPA ('quando exigido') à redução de 60% do caput. Não é transportado automaticamente como restrição impeditiva aos ramos de diferimento do § 2º; eventual extensão permanece como pendência de validação jurídica/regulamentar."
+          }
+        ],
+        "justificativa_global": "Hipótese alternativa integralmente satisfeita (RAMO_A_I_A) sem condições comuns impeditivas.",
+        "ciclo_vida_diferimento": {
+          "ELEGIBILIDADE_DIFERIMENTO": "SATISFEITA",
+          "MANUTENCAO_DIFERIMENTO": "SATISFEITA",
+          "EVENTO_ENCERRAMENTO_DIFERIMENTO": null,
+          "STATUS_DIFERIMENTO": "ATIVO",
+          "ramo_aplicavel": "RAMO_A_I_A",
+          "nota_inciso_ii_par_9_vetado": "O inciso II do § 9º do art. 138 da LC 214/2025 foi vetado; nenhum evento de encerramento fictício é criado em substituição.",
+          "justificativa": "Elegibilidade e manutenção satisfeitas no RAMO_A_I_A; nenhum evento de encerramento reportado."
+        }
+      }
+    },
+    {
+      "scenario_id": "T5A_515001_ELEGIBILIDADE_ATENDIDA_ELEGIVEL",
+      "descricao": "515001 Ramo A com elegibilidade atendida, sem confirmação de manutenção/encerramento -> ELEGIVEL.",
+      "cenario_simulado_para_teste": true,
+      "resumo": {
+        "cod_produto": "5C23-T5A",
+        "ncm_informado": "10063021",
+        "target_cltr_id": 98,
+        "cltr_cd": "515001",
+        "cst": "515",
+        "validacao_tecnica_receita": "ACEITA",
+        "resultado_classificacao": "PENDENTE",
+        "categoria_relatorio": "PENDENTE_DE_INFORMACAO",
+        "condicoes_regulatorias_mapa": [
+          {
+            "condition_id": "CONDICAO_REGULATORIA_DIFERIMENTO",
+            "escopo_condicao": "REGULATORIO",
+            "estado": "NAO_APLICAVEL",
+            "justificativa": "O Art. 138, § 1º vincula expressamente o registro no MAPA ('quando exigido') à redução de 60% do caput. Não é transportado automaticamente como restrição impeditiva aos ramos de diferimento do § 2º; eventual extensão permanece como pendência de validação jurídica/regulamentar."
+          }
+        ],
+        "justificativa_global": "Nenhuma hipótese alternativa de diferimento (Ramos A, B, C e D) pôde ser concluída por falta de informação operacional.",
+        "ciclo_vida_diferimento": {
+          "ELEGIBILIDADE_DIFERIMENTO": "SATISFEITA",
+          "MANUTENCAO_DIFERIMENTO": "INFORMACAO_INSUFICIENTE",
+          "EVENTO_ENCERRAMENTO_DIFERIMENTO": null,
+          "STATUS_DIFERIMENTO": "ELEGIVEL",
+          "ramo_aplicavel": "RAMO_A_I_A",
+          "nota_inciso_ii_par_9_vetado": "O inciso II do § 9º do art. 138 da LC 214/2025 foi vetado; nenhum evento de encerramento fictício é criado em substituição.",
+          "justificativa": "Elegibilidade satisfeita no RAMO_A_I_A, mas sem confirmação sobre manutenção/encerramento posterior."
+        }
+      }
+    },
+    {
+      "scenario_id": "T5B_515001_ELEGIBILIDADE_E_MANUTENCAO_ATIVO",
+      "descricao": "515001 Ramo C (importação por contribuinte regular) com manutenção confirmada -> ATIVO.",
+      "cenario_simulado_para_teste": true,
+      "resumo": {
+        "cod_produto": "5C23-T5B",
+        "ncm_informado": "10063021",
+        "target_cltr_id": 98,
+        "cltr_cd": "515001",
+        "cst": "515",
+        "validacao_tecnica_receita": "ACEITA",
+        "resultado_classificacao": "VALIDADO",
+        "categoria_relatorio": "VALIDADO_COM_EVIDENCIA_DOCUMENTAL",
+        "condicoes_regulatorias_mapa": [
+          {
+            "condition_id": "CONDICAO_REGULATORIA_DIFERIMENTO",
+            "escopo_condicao": "REGULATORIO",
+            "estado": "NAO_APLICAVEL",
+            "justificativa": "O Art. 138, § 1º vincula expressamente o registro no MAPA ('quando exigido') à redução de 60% do caput. Não é transportado automaticamente como restrição impeditiva aos ramos de diferimento do § 2º; eventual extensão permanece como pendência de validação jurídica/regulamentar."
+          }
+        ],
+        "justificativa_global": "Hipótese alternativa integralmente satisfeita (RAMO_C_II_A) sem condições comuns impeditivas.",
+        "ciclo_vida_diferimento": {
+          "ELEGIBILIDADE_DIFERIMENTO": "SATISFEITA",
+          "MANUTENCAO_DIFERIMENTO": "SATISFEITA",
+          "EVENTO_ENCERRAMENTO_DIFERIMENTO": null,
+          "STATUS_DIFERIMENTO": "ATIVO",
+          "ramo_aplicavel": "RAMO_C_II_A",
+          "nota_inciso_ii_par_9_vetado": "O inciso II do § 9º do art. 138 da LC 214/2025 foi vetado; nenhum evento de encerramento fictício é criado em substituição.",
+          "justificativa": "Elegibilidade e manutenção satisfeitas no RAMO_C_II_A; nenhum evento de encerramento reportado."
+        }
+      }
+    },
+    {
+      "scenario_id": "T6_RAMO_A_ENCERRADO_SEM_DOCUMENTO_FISCAL",
+      "descricao": "Ramo A encerrado por ausência de documento fiscal (Art. 138, § 5º, II) -> ENCERRADO.",
+      "cenario_simulado_para_teste": true,
+      "resumo": {
+        "cod_produto": "5C23-T6",
+        "ncm_informado": "10063021",
+        "target_cltr_id": 98,
+        "cltr_cd": "515001",
+        "cst": "515",
+        "validacao_tecnica_receita": "ACEITA",
+        "resultado_classificacao": "DIVERGENTE",
+        "categoria_relatorio": "DIVERGENTE_INCOMPATIBILIDADE_OBJETIVA",
+        "condicoes_regulatorias_mapa": [
+          {
+            "condition_id": "CONDICAO_REGULATORIA_DIFERIMENTO",
+            "escopo_condicao": "REGULATORIO",
+            "estado": "NAO_APLICAVEL",
+            "justificativa": "O Art. 138, § 1º vincula expressamente o registro no MAPA ('quando exigido') à redução de 60% do caput. Não é transportado automaticamente como restrição impeditiva aos ramos de diferimento do § 2º; eventual extensão permanece como pendência de validação jurídica/regulamentar."
+          }
+        ],
+        "justificativa_global": "Incompatibilidade objetiva nas condições comuns: CLTR98-DFE.",
+        "ciclo_vida_diferimento": {
+          "ELEGIBILIDADE_DIFERIMENTO": "SATISFEITA",
+          "MANUTENCAO_DIFERIMENTO": "NAO_SATISFEITA",
+          "EVENTO_ENCERRAMENTO_DIFERIMENTO": "ART_138_PAR_5_INC_II_OPERACAO_SEM_DOCUMENTO_FISCAL",
+          "STATUS_DIFERIMENTO": "ENCERRADO",
+          "ramo_aplicavel": "RAMO_A_I_A",
+          "nota_inciso_ii_par_9_vetado": "O inciso II do § 9º do art. 138 da LC 214/2025 foi vetado; nenhum evento de encerramento fictício é criado em substituição.",
+          "justificativa": "Elegibilidade satisfeita no RAMO_A_I_A, porém diferimento encerrado por ART_138_PAR_5_INC_II_OPERACAO_SEM_DOCUMENTO_FISCAL."
+        }
+      }
+    },
+    {
+      "scenario_id": "T7_RAMO_A_ENCERRADO_OPERACAO_POSTERIOR_NAO_DIFERIDA",
+      "descricao": "Ramo A encerrado por operação posterior não alcançada pelo diferimento (Art. 138, § 5º, I) -> ENCERRADO.",
+      "cenario_simulado_para_teste": true,
+      "resumo": {
+        "cod_produto": "5C23-T7",
+        "ncm_informado": "10063021",
+        "target_cltr_id": 98,
+        "cltr_cd": "515001",
+        "cst": "515",
+        "validacao_tecnica_receita": "ACEITA",
+        "resultado_classificacao": "DIVERGENTE",
+        "categoria_relatorio": "DIVERGENTE_INCOMPATIBILIDADE_OBJETIVA",
+        "condicoes_regulatorias_mapa": [
+          {
+            "condition_id": "CONDICAO_REGULATORIA_DIFERIMENTO",
+            "escopo_condicao": "REGULATORIO",
+            "estado": "NAO_APLICAVEL",
+            "justificativa": "O Art. 138, § 1º vincula expressamente o registro no MAPA ('quando exigido') à redução de 60% do caput. Não é transportado automaticamente como restrição impeditiva aos ramos de diferimento do § 2º; eventual extensão permanece como pendência de validação jurídica/regulamentar."
+          }
+        ],
+        "justificativa_global": "Todas as hipóteses alternativas de diferimento (Ramos A, B, C e D) foram objetivamente incompatíveis.",
+        "ciclo_vida_diferimento": {
+          "ELEGIBILIDADE_DIFERIMENTO": "SATISFEITA",
+          "MANUTENCAO_DIFERIMENTO": "NAO_SATISFEITA",
+          "EVENTO_ENCERRAMENTO_DIFERIMENTO": "ART_138_PAR_5_INC_I_OPERACAO_POSTERIOR_NAO_DIFERIDA",
+          "STATUS_DIFERIMENTO": "ENCERRADO",
+          "ramo_aplicavel": "RAMO_A_I_A",
+          "nota_inciso_ii_par_9_vetado": "O inciso II do § 9º do art. 138 da LC 214/2025 foi vetado; nenhum evento de encerramento fictício é criado em substituição.",
+          "justificativa": "Elegibilidade satisfeita no RAMO_A_I_A, porém diferimento encerrado por ART_138_PAR_5_INC_I_OPERACAO_POSTERIOR_NAO_DIFERIDA."
+        }
+      }
+    },
+    {
+      "scenario_id": "T8_RAMO_B_ENCERRADO_REDUCAO_CREDITOS_PRESUMIDOS",
+      "descricao": "Ramo B encerrado por redução de créditos presumidos (Art. 138, § 9º, I; inciso II vetado) -> ENCERRADO.",
+      "cenario_simulado_para_teste": true,
+      "resumo": {
+        "cod_produto": "5C23-T8",
+        "ncm_informado": "10063021",
+        "target_cltr_id": 98,
+        "cltr_cd": "515001",
+        "cst": "515",
+        "validacao_tecnica_receita": "ACEITA",
+        "resultado_classificacao": "DIVERGENTE",
+        "categoria_relatorio": "DIVERGENTE_INCOMPATIBILIDADE_OBJETIVA",
+        "condicoes_regulatorias_mapa": [
+          {
+            "condition_id": "CONDICAO_REGULATORIA_DIFERIMENTO",
+            "escopo_condicao": "REGULATORIO",
+            "estado": "NAO_APLICAVEL",
+            "justificativa": "O Art. 138, § 1º vincula expressamente o registro no MAPA ('quando exigido') à redução de 60% do caput. Não é transportado automaticamente como restrição impeditiva aos ramos de diferimento do § 2º; eventual extensão permanece como pendência de validação jurídica/regulamentar."
+          }
+        ],
+        "justificativa_global": "Todas as hipóteses alternativas de diferimento (Ramos A, B, C e D) foram objetivamente incompatíveis.",
+        "ciclo_vida_diferimento": {
+          "ELEGIBILIDADE_DIFERIMENTO": "SATISFEITA",
+          "MANUTENCAO_DIFERIMENTO": "NAO_SATISFEITA",
+          "EVENTO_ENCERRAMENTO_DIFERIMENTO": "ART_138_PAR_9_INC_I_REDUCAO_CREDITOS_PRESUMIDOS_ART_168",
+          "STATUS_DIFERIMENTO": "ENCERRADO",
+          "ramo_aplicavel": "RAMO_B_I_B",
+          "nota_inciso_ii_par_9_vetado": "O inciso II do § 9º do art. 138 da LC 214/2025 foi vetado; nenhum evento de encerramento fictício é criado em substituição.",
+          "justificativa": "Elegibilidade satisfeita no RAMO_B_I_B, porém diferimento encerrado por ART_138_PAR_9_INC_I_REDUCAO_CREDITOS_PRESUMIDOS_ART_168."
+        }
+      }
+    },
+    {
+      "scenario_id": "T9_ANALISE_CADASTRAL_SEM_DADOS_OPERACIONAIS",
+      "descricao": "Análise puramente cadastral sem contexto operacional -> STATUS_DIFERIMENTO = NAO_AVALIADO.",
+      "cenario_simulado_para_teste": false,
+      "resumo": {
+        "cod_produto": "5C23-T9",
+        "ncm_informado": "10063021",
+        "target_cltr_id": 98,
+        "cltr_cd": "515001",
+        "cst": "515",
+        "validacao_tecnica_receita": "ACEITA",
+        "resultado_classificacao": "PENDENTE",
+        "categoria_relatorio": "PENDENTE_DE_INFORMACAO",
+        "condicoes_regulatorias_mapa": [
+          {
+            "condition_id": "CONDICAO_REGULATORIA_DIFERIMENTO",
+            "escopo_condicao": "REGULATORIO",
+            "estado": "NAO_APLICAVEL",
+            "justificativa": "O Art. 138, § 1º vincula expressamente o registro no MAPA ('quando exigido') à redução de 60% do caput. Não é transportado automaticamente como restrição impeditiva aos ramos de diferimento do § 2º; eventual extensão permanece como pendência de validação jurídica/regulamentar."
+          }
+        ],
+        "justificativa_global": "Permanece PENDENTE nas condições comuns (CLTR98-DFE).",
+        "ciclo_vida_diferimento": {
+          "ELEGIBILIDADE_DIFERIMENTO": "INFORMACAO_INSUFICIENTE",
+          "MANUTENCAO_DIFERIMENTO": "INFORMACAO_INSUFICIENTE",
+          "EVENTO_ENCERRAMENTO_DIFERIMENTO": null,
+          "STATUS_DIFERIMENTO": "NAO_AVALIADO",
+          "ramo_aplicavel": null,
+          "nota_inciso_ii_par_9_vetado": "O inciso II do § 9º do art. 138 da LC 214/2025 foi vetado; nenhum evento de encerramento fictício é criado em substituição.",
+          "justificativa": "Análise exclusivamente cadastral sem dados de operação, fornecedor, adquirente ou documento fiscal: STATUS_DIFERIMENTO=NAO_AVALIADO (não afirma ativo nem encerrado)."
+        }
+      }
+    }
+  ]
+}

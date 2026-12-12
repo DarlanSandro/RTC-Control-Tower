@@ -1,0 +1,4002 @@
+{
+  "auditoria": "Etapa 6 — Modelo de Dados Operacional (Aderência ao Plano Mestre v2.0)",
+  "collected_at_utc": "2026-12-05T16:33:53.362925+00:00",
+  "modo_execucao": "SOMENTE_LEITURA_LOCAL_127_0_0_1_54322",
+  "migrations_aplicadas": [
+    {
+      "version": "20261202000100",
+      "name": "create_rtc_reference"
+    },
+    {
+      "version": "20261202000200",
+      "name": "create_rtc_app"
+    },
+    {
+      "version": "20261202000300",
+      "name": "create_rtc_staging"
+    },
+    {
+      "version": "20261202000400",
+      "name": "visitor_quota_and_controls"
+    }
+  ],
+  "supabase_api_exposed_schemas_local": [
+    "public",
+    "graphql_public",
+    "rtc_app",
+    "rtc_reference"
+  ],
+  "rtc_staging_exposto_data_api": false,
+  "resumo_inventario": {
+    "rtc_app_tables_count": 20,
+    "rtc_app_rls_enabled_and_forced": 20,
+    "rtc_staging_tables_count": 3,
+    "rtc_staging_rls_enabled": 0,
+    "rtc_reference_tables_count": 24,
+    "rtc_reference_rls_enabled_and_forced": 24,
+    "total_triggers": 0,
+    "total_functions_rtc_app": 5,
+    "total_policies_rtc_app": 53,
+    "total_policies_rtc_reference": 24
+  },
+  "schema_grants": [
+    {
+      "schema": "rtc_app",
+      "role": "anon",
+      "usage": false,
+      "create": false
+    },
+    {
+      "schema": "rtc_app",
+      "role": "authenticated",
+      "usage": true,
+      "create": false
+    },
+    {
+      "schema": "rtc_app",
+      "role": "service_role",
+      "usage": false,
+      "create": false
+    },
+    {
+      "schema": "rtc_reference",
+      "role": "anon",
+      "usage": false,
+      "create": false
+    },
+    {
+      "schema": "rtc_reference",
+      "role": "authenticated",
+      "usage": true,
+      "create": false
+    },
+    {
+      "schema": "rtc_reference",
+      "role": "service_role",
+      "usage": false,
+      "create": false
+    },
+    {
+      "schema": "rtc_staging",
+      "role": "anon",
+      "usage": false,
+      "create": false
+    },
+    {
+      "schema": "rtc_staging",
+      "role": "authenticated",
+      "usage": false,
+      "create": false
+    },
+    {
+      "schema": "rtc_staging",
+      "role": "service_role",
+      "usage": false,
+      "create": false
+    }
+  ],
+  "functions": [
+    {
+      "schema": "rtc_app",
+      "name": "consume_own_anon_visitor_quota",
+      "args": "p_idempotency_key text, p_daily_limit integer",
+      "return_type": "TABLE(allowed boolean, decision text, usage_date date, confirmed_count integer, daily_limit integer, blocked_attempts integer)",
+      "security_definer": true,
+      "language": "plpgsql",
+      "config": [
+        "search_path=rtc_app, pg_temp"
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "name": "consume_visitor_daily_quota",
+      "args": "p_visitor_key_hash character, p_idempotency_key text, p_daily_limit integer, p_timezone text",
+      "return_type": "TABLE(allowed boolean, decision text, usage_date date, confirmed_count integer, daily_limit integer, blocked_attempts integer)",
+      "security_definer": true,
+      "language": "plpgsql",
+      "config": [
+        "search_path=rtc_app, pg_temp"
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "name": "current_user_tenant_ids",
+      "args": "",
+      "return_type": "SETOF uuid",
+      "security_definer": true,
+      "language": "sql",
+      "config": [
+        "search_path=rtc_app, pg_temp"
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "name": "is_active_rtc_user",
+      "args": "",
+      "return_type": "boolean",
+      "security_definer": true,
+      "language": "sql",
+      "config": [
+        "search_path=rtc_app, pg_temp"
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "name": "is_anonymous_jwt",
+      "args": "",
+      "return_type": "boolean",
+      "security_definer": false,
+      "language": "sql",
+      "config": null
+    }
+  ],
+  "function_grants": [
+    {
+      "schema": "rtc_app",
+      "func": "consume_own_anon_visitor_quota",
+      "args": "p_idempotency_key text, p_daily_limit integer",
+      "role": "anon",
+      "can_execute": false
+    },
+    {
+      "schema": "rtc_app",
+      "func": "consume_own_anon_visitor_quota",
+      "args": "p_idempotency_key text, p_daily_limit integer",
+      "role": "authenticated",
+      "can_execute": true
+    },
+    {
+      "schema": "rtc_app",
+      "func": "consume_visitor_daily_quota",
+      "args": "p_visitor_key_hash character, p_idempotency_key text, p_daily_limit integer, p_timezone text",
+      "role": "anon",
+      "can_execute": false
+    },
+    {
+      "schema": "rtc_app",
+      "func": "consume_visitor_daily_quota",
+      "args": "p_visitor_key_hash character, p_idempotency_key text, p_daily_limit integer, p_timezone text",
+      "role": "authenticated",
+      "can_execute": false
+    },
+    {
+      "schema": "rtc_app",
+      "func": "current_user_tenant_ids",
+      "args": "",
+      "role": "anon",
+      "can_execute": false
+    },
+    {
+      "schema": "rtc_app",
+      "func": "current_user_tenant_ids",
+      "args": "",
+      "role": "authenticated",
+      "can_execute": true
+    },
+    {
+      "schema": "rtc_app",
+      "func": "is_active_rtc_user",
+      "args": "",
+      "role": "anon",
+      "can_execute": false
+    },
+    {
+      "schema": "rtc_app",
+      "func": "is_active_rtc_user",
+      "args": "",
+      "role": "authenticated",
+      "can_execute": true
+    },
+    {
+      "schema": "rtc_app",
+      "func": "is_anonymous_jwt",
+      "args": "",
+      "role": "anon",
+      "can_execute": false
+    },
+    {
+      "schema": "rtc_app",
+      "func": "is_anonymous_jwt",
+      "args": "",
+      "role": "authenticated",
+      "can_execute": true
+    }
+  ],
+  "triggers": [],
+  "rtc_app_detailed_inventory": [
+    {
+      "schema": "rtc_app",
+      "table": "analysis_operations",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 16384,
+      "column_count": 8,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "analysis_run_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "analysis_product_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "operation_params",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "calculator_status",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "calculator_response",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 8,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "analysis_operations_analysis_product_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (analysis_product_id) REFERENCES rtc_app.analysis_products(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "analysis_products"
+        },
+        {
+          "name": "analysis_operations_analysis_run_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (analysis_run_id) REFERENCES rtc_app.analysis_runs(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "analysis_runs"
+        },
+        {
+          "name": "analysis_operations_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "analysis_operations_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "analysis_operations_pkey",
+          "definition": "CREATE UNIQUE INDEX analysis_operations_pkey ON rtc_app.analysis_operations USING btree (id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "analysis_operations_tenant_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "analysis_operations_tenant_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "qual": null,
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        },
+        {
+          "name": "analysis_operations_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "analysis_operations_tenant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "analysis_products",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 16384,
+      "column_count": 14,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "analysis_run_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "product_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "tributo_analisado",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "jurisdicao",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "cst_identificado",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 8,
+          "name": "cclasstrib_identificado",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 9,
+          "name": "cltr_id_referencia",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 10,
+          "name": "tratamento_identificado",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 11,
+          "name": "status_analise",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 12,
+          "name": "informacao_faltante",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 13,
+          "name": "revisao_humana_status",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": "'pendente'::text"
+        },
+        {
+          "pos": 14,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "analysis_products_analysis_run_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (analysis_run_id) REFERENCES rtc_app.analysis_runs(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "analysis_runs"
+        },
+        {
+          "name": "analysis_products_product_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (product_id) REFERENCES rtc_app.products(id)",
+          "ref_schema": "rtc_app",
+          "ref_table": "products"
+        },
+        {
+          "name": "analysis_products_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "analysis_products_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "analysis_products_pkey",
+          "definition": "CREATE UNIQUE INDEX analysis_products_pkey ON rtc_app.analysis_products USING btree (id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "analysis_products_tenant_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "analysis_products_tenant_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "qual": null,
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        },
+        {
+          "name": "analysis_products_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "analysis_products_tenant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "analysis_runs",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 24576,
+      "column_count": 14,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "import_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "triggered_by",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "idempotency_key",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "reference_release_id",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "reference_date",
+          "data_type": "date",
+          "udt_name": "date",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 8,
+          "name": "status",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 9,
+          "name": "ai_enabled",
+          "data_type": "boolean",
+          "udt_name": "bool",
+          "max_len": null,
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "pos": 10,
+          "name": "ai_model",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 11,
+          "name": "calculator_enabled",
+          "data_type": "boolean",
+          "udt_name": "bool",
+          "max_len": null,
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "pos": 12,
+          "name": "summary_metrics",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "max_len": null,
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "pos": 13,
+          "name": "started_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "pos": 14,
+          "name": "finished_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "analysis_runs_status_check",
+          "type": "CHECK",
+          "definition": "CHECK ((status = ANY (ARRAY['queued'::text, 'running'::text, 'completed'::text, 'failed'::text])))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "analysis_runs_import_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (import_id) REFERENCES rtc_app.imports(id)",
+          "ref_schema": "rtc_app",
+          "ref_table": "imports"
+        },
+        {
+          "name": "analysis_runs_reference_release_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (reference_release_id) REFERENCES rtc_reference.reference_releases(release_id)",
+          "ref_schema": "rtc_reference",
+          "ref_table": "reference_releases"
+        },
+        {
+          "name": "analysis_runs_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "analysis_runs_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "analysis_runs_tenant_id_idempotency_key_key",
+          "type": "UNIQUE",
+          "definition": "UNIQUE (tenant_id, idempotency_key)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "analysis_runs_pkey",
+          "definition": "CREATE UNIQUE INDEX analysis_runs_pkey ON rtc_app.analysis_runs USING btree (id)"
+        },
+        {
+          "name": "analysis_runs_tenant_id_idempotency_key_key",
+          "definition": "CREATE UNIQUE INDEX analysis_runs_tenant_id_idempotency_key_key ON rtc_app.analysis_runs USING btree (tenant_id, idempotency_key)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "analysis_runs_tenant_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "analysis_runs_tenant_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "qual": null,
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        },
+        {
+          "name": "analysis_runs_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "analysis_runs_tenant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "analysis_usage_daily",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 16384,
+      "column_count": 7,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "user_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "usage_date",
+          "data_type": "date",
+          "udt_name": "date",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "confirmed_count",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "pos": 6,
+          "name": "daily_limit",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": false,
+          "default": "3"
+        },
+        {
+          "pos": 7,
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "analysis_usage_daily_confirmed_count_check",
+          "type": "CHECK",
+          "definition": "CHECK ((confirmed_count >= 0))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "analysis_usage_daily_daily_limit_check",
+          "type": "CHECK",
+          "definition": "CHECK ((daily_limit > 0))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "analysis_usage_daily_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "analysis_usage_daily_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "analysis_usage_daily_tenant_id_user_id_usage_date_key",
+          "type": "UNIQUE",
+          "definition": "UNIQUE (tenant_id, user_id, usage_date)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "analysis_usage_daily_pkey",
+          "definition": "CREATE UNIQUE INDEX analysis_usage_daily_pkey ON rtc_app.analysis_usage_daily USING btree (id)"
+        },
+        {
+          "name": "analysis_usage_daily_tenant_id_user_id_usage_date_key",
+          "definition": "CREATE UNIQUE INDEX analysis_usage_daily_tenant_id_user_id_usage_date_key ON rtc_app.analysis_usage_daily USING btree (tenant_id, user_id, usage_date)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "usage_daily_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "anon_visitor_registry",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 32768,
+      "column_count": 5,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "user_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 2,
+          "name": "origin_app",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": "'rtc_control_tower'::text"
+        },
+        {
+          "pos": 3,
+          "name": "quota_allowed",
+          "data_type": "boolean",
+          "udt_name": "bool",
+          "max_len": null,
+          "nullable": false,
+          "default": "true"
+        },
+        {
+          "pos": 4,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "pos": 5,
+          "name": "expires_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "(now() + '24:00:00'::interval)"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "anon_visitor_registry_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (user_id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "anon_visitor_registry_pkey",
+          "definition": "CREATE UNIQUE INDEX anon_visitor_registry_pkey ON rtc_app.anon_visitor_registry USING btree (user_id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "anon_visitor_self_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "((auth.uid() = user_id) AND (COALESCE(((auth.jwt() ->> 'is_anonymous'::text))::boolean, false) = true))",
+          "with_check": null
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "approvals",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 16384,
+      "column_count": 7,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "analysis_product_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "reviewer_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "decision",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "notes",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "decided_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "approvals_decision_check",
+          "type": "CHECK",
+          "definition": "CHECK ((decision = ANY (ARRAY['approved'::text, 'rejected'::text, 'needs_info'::text])))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "approvals_analysis_product_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (analysis_product_id) REFERENCES rtc_app.analysis_products(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "analysis_products"
+        },
+        {
+          "name": "approvals_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "approvals_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "approvals_pkey",
+          "definition": "CREATE UNIQUE INDEX approvals_pkey ON rtc_app.approvals USING btree (id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "approvals_tenant_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "approvals_tenant_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "qual": null,
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        },
+        {
+          "name": "approvals_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "approvals_tenant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "audit_events",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 16384,
+      "column_count": 6,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "actor_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "event_type",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "metadata",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "max_len": null,
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "pos": 6,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "audit_events_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE SET NULL",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "audit_events_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "audit_events_pkey",
+          "definition": "CREATE UNIQUE INDEX audit_events_pkey ON rtc_app.audit_events USING btree (id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "audit_events_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "establishments",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 16384,
+      "column_count": 8,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "cnpj",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "uf_cd",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "municipio_cd",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "establishment_type",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "is_active",
+          "data_type": "boolean",
+          "udt_name": "bool",
+          "max_len": null,
+          "nullable": false,
+          "default": "true"
+        },
+        {
+          "pos": 8,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "establishments_establishment_type_check",
+          "type": "CHECK",
+          "definition": "CHECK ((establishment_type = ANY (ARRAY['comercio'::text, 'industria'::text, 'servicos'::text, 'misto'::text])))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "establishments_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "establishments_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "establishments_pkey",
+          "definition": "CREATE UNIQUE INDEX establishments_pkey ON rtc_app.establishments USING btree (id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "establishments_tenant_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "establishments_tenant_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "qual": null,
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        },
+        {
+          "name": "establishments_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "establishments_tenant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "evidences",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 16384,
+      "column_count": 9,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "analysis_product_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "source_name",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "source_version",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "legal_reference",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "source_url",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 8,
+          "name": "payload",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "max_len": null,
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "pos": 9,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "evidences_analysis_product_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (analysis_product_id) REFERENCES rtc_app.analysis_products(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "analysis_products"
+        },
+        {
+          "name": "evidences_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "evidences_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "evidences_pkey",
+          "definition": "CREATE UNIQUE INDEX evidences_pkey ON rtc_app.evidences USING btree (id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "evidences_tenant_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "evidences_tenant_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "qual": null,
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        },
+        {
+          "name": "evidences_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "evidences_tenant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "exports",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 16384,
+      "column_count": 7,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "analysis_run_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "requested_by",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "file_name",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "format",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": "'xlsx'::text"
+        },
+        {
+          "pos": 7,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "exports_analysis_run_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (analysis_run_id) REFERENCES rtc_app.analysis_runs(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "analysis_runs"
+        },
+        {
+          "name": "exports_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "exports_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "exports_pkey",
+          "definition": "CREATE UNIQUE INDEX exports_pkey ON rtc_app.exports USING btree (id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "exports_tenant_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "exports_tenant_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "qual": null,
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        },
+        {
+          "name": "exports_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "exports_tenant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "import_rows",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 16384,
+      "column_count": 10,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "import_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "row_number",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "product_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "raw_payload",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "group_b_payload",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 8,
+          "name": "validation_status",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 9,
+          "name": "validation_messages",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "max_len": null,
+          "nullable": false,
+          "default": "'[]'::jsonb"
+        },
+        {
+          "pos": 10,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "import_rows_validation_status_check",
+          "type": "CHECK",
+          "definition": "CHECK ((validation_status = ANY (ARRAY['ok'::text, 'warning'::text, 'error'::text])))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "import_rows_import_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (import_id) REFERENCES rtc_app.imports(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "imports"
+        },
+        {
+          "name": "import_rows_product_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (product_id) REFERENCES rtc_app.products(id)",
+          "ref_schema": "rtc_app",
+          "ref_table": "products"
+        },
+        {
+          "name": "import_rows_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "import_rows_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "import_rows_pkey",
+          "definition": "CREATE UNIQUE INDEX import_rows_pkey ON rtc_app.import_rows USING btree (id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "import_rows_tenant_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "import_rows_tenant_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "qual": null,
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        },
+        {
+          "name": "import_rows_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "import_rows_tenant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "imports",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 16384,
+      "column_count": 13,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "uploaded_by",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "file_name",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "file_ext",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "file_size_bytes",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "file_sha256",
+          "data_type": "character",
+          "udt_name": "bpchar",
+          "max_len": 64,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 8,
+          "name": "template_version",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 9,
+          "name": "total_rows",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "pos": 10,
+          "name": "accepted_rows",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "pos": 11,
+          "name": "rejected_rows",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "pos": 12,
+          "name": "status",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 13,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "imports_file_ext_check",
+          "type": "CHECK",
+          "definition": "CHECK ((file_ext = 'xlsx'::text))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "imports_file_size_bytes_check",
+          "type": "CHECK",
+          "definition": "CHECK (((file_size_bytes > 0) AND (file_size_bytes <= 5242880)))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "imports_status_check",
+          "type": "CHECK",
+          "definition": "CHECK ((status = ANY (ARRAY['validating'::text, 'preview_ready'::text, 'confirmed'::text, 'rejected'::text, 'failed'::text])))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "imports_total_rows_check",
+          "type": "CHECK",
+          "definition": "CHECK (((total_rows >= 0) AND (total_rows <= 100)))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "imports_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "imports_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "imports_pkey",
+          "definition": "CREATE UNIQUE INDEX imports_pkey ON rtc_app.imports USING btree (id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "imports_tenant_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "imports_tenant_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "qual": null,
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        },
+        {
+          "name": "imports_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "imports_tenant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "organization_members",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 49152,
+      "column_count": 7,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "user_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "role",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "is_active",
+          "data_type": "boolean",
+          "udt_name": "bool",
+          "max_len": null,
+          "nullable": false,
+          "default": "true"
+        },
+        {
+          "pos": 6,
+          "name": "invited_by",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "organization_members_role_check",
+          "type": "CHECK",
+          "definition": "CHECK ((role = ANY (ARRAY['admin'::text, 'analyst'::text, 'viewer'::text])))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "organization_members_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "organization_members_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "organization_members_tenant_id_user_id_key",
+          "type": "UNIQUE",
+          "definition": "UNIQUE (tenant_id, user_id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "organization_members_pkey",
+          "definition": "CREATE UNIQUE INDEX organization_members_pkey ON rtc_app.organization_members USING btree (id)"
+        },
+        {
+          "name": "organization_members_tenant_id_user_id_key",
+          "definition": "CREATE UNIQUE INDEX organization_members_tenant_id_user_id_key ON rtc_app.organization_members USING btree (tenant_id, user_id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "members_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "organizations",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 32768,
+      "column_count": 9,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "legal_name",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "trade_name",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "cnpj",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "tax_regime",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "activity_type",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "is_active",
+          "data_type": "boolean",
+          "udt_name": "bool",
+          "max_len": null,
+          "nullable": false,
+          "default": "true"
+        },
+        {
+          "pos": 8,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "pos": 9,
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "organizations_tax_regime_check",
+          "type": "CHECK",
+          "definition": "CHECK ((tax_regime = ANY (ARRAY['regime_regular'::text, 'simples_nacional'::text, 'outro'::text])))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "organizations_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "organizations_pkey",
+          "definition": "CREATE UNIQUE INDEX organizations_pkey ON rtc_app.organizations USING btree (id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "organizations_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "pendencies",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 16384,
+      "column_count": 11,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "analysis_run_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "product_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "question_code",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "question_text",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "reason",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 8,
+          "name": "answer_value",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 9,
+          "name": "status",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": "'open'::text"
+        },
+        {
+          "pos": 10,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "pos": 11,
+          "name": "answered_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "pendencies_status_check",
+          "type": "CHECK",
+          "definition": "CHECK ((status = ANY (ARRAY['open'::text, 'answered'::text, 'dismissed'::text])))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "pendencies_analysis_run_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (analysis_run_id) REFERENCES rtc_app.analysis_runs(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "analysis_runs"
+        },
+        {
+          "name": "pendencies_product_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (product_id) REFERENCES rtc_app.products(id)",
+          "ref_schema": "rtc_app",
+          "ref_table": "products"
+        },
+        {
+          "name": "pendencies_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "pendencies_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "pendencies_pkey",
+          "definition": "CREATE UNIQUE INDEX pendencies_pkey ON rtc_app.pendencies USING btree (id)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "pendencies_tenant_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "pendencies_tenant_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "qual": null,
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        },
+        {
+          "name": "pendencies_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "pendencies_tenant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "product_attributes",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 24576,
+      "column_count": 7,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "product_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "attribute_key",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "attribute_value",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "source",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "product_attributes_source_check",
+          "type": "CHECK",
+          "definition": "CHECK ((source = ANY (ARRAY['import'::text, 'user_answer'::text, 'ai_suggestion_reviewed'::text])))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "product_attributes_product_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (product_id) REFERENCES rtc_app.products(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "products"
+        },
+        {
+          "name": "product_attributes_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "product_attributes_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "product_attributes_tenant_id_product_id_attribute_key_key",
+          "type": "UNIQUE",
+          "definition": "UNIQUE (tenant_id, product_id, attribute_key)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "product_attributes_pkey",
+          "definition": "CREATE UNIQUE INDEX product_attributes_pkey ON rtc_app.product_attributes USING btree (id)"
+        },
+        {
+          "name": "product_attributes_tenant_id_product_id_attribute_key_key",
+          "definition": "CREATE UNIQUE INDEX product_attributes_tenant_id_product_id_attribute_key_key ON rtc_app.product_attributes USING btree (tenant_id, product_id, attribute_key)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "product_attributes_tenant_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "product_attributes_tenant_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "qual": null,
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        },
+        {
+          "name": "product_attributes_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "product_attributes_tenant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "products",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 49152,
+      "column_count": 17,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "establishment_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "cod_produto_original",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "descricao_original",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "descricao_normalizada",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "ncm_original",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 8,
+          "name": "ncm_normalizado",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 9,
+          "name": "cest_original",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 10,
+          "name": "gtin_ean_original",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 11,
+          "name": "unidade_medida_original",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 12,
+          "name": "categoria",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 13,
+          "name": "marca",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 14,
+          "name": "origem_produto",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 15,
+          "name": "finalidade_produto",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 16,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "pos": 17,
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "products_finalidade_produto_check",
+          "type": "CHECK",
+          "definition": "CHECK (((finalidade_produto IS NULL) OR (finalidade_produto = ANY (ARRAY['alimentacao_humana'::text, 'alimentacao_animal'::text, 'uso_industrial'::text, 'outra'::text, 'nao_informada'::text]))))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "products_establishment_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (establishment_id) REFERENCES rtc_app.establishments(id)",
+          "ref_schema": "rtc_app",
+          "ref_table": "establishments"
+        },
+        {
+          "name": "products_tenant_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (tenant_id) REFERENCES rtc_app.organizations(id) ON DELETE CASCADE",
+          "ref_schema": "rtc_app",
+          "ref_table": "organizations"
+        },
+        {
+          "name": "products_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "products_tenant_id_cod_produto_original_key",
+          "type": "UNIQUE",
+          "definition": "UNIQUE (tenant_id, cod_produto_original)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "products_pkey",
+          "definition": "CREATE UNIQUE INDEX products_pkey ON rtc_app.products USING btree (id)"
+        },
+        {
+          "name": "products_tenant_id_cod_produto_original_key",
+          "definition": "CREATE UNIQUE INDEX products_tenant_id_cod_produto_original_key ON rtc_app.products USING btree (tenant_id, cod_produto_original)"
+        }
+      ],
+      "policies": [
+        {
+          "name": "products_tenant_delete",
+          "cmd": "DELETE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "products_tenant_insert",
+          "cmd": "INSERT",
+          "roles": [
+            "public"
+          ],
+          "qual": null,
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        },
+        {
+          "name": "products_tenant_select",
+          "cmd": "SELECT",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": null
+        },
+        {
+          "name": "products_tenant_update",
+          "cmd": "UPDATE",
+          "roles": [
+            "public"
+          ],
+          "qual": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))",
+          "with_check": "(tenant_id IN ( SELECT rtc_app.current_user_tenant_ids() AS current_user_tenant_ids))"
+        }
+      ],
+      "grants": [
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE"
+        }
+      ]
+    },
+    {
+      "schema": "rtc_app",
+      "table": "visitor_quota_events",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 131072,
+      "column_count": 6,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 2,
+          "name": "visitor_key_hash",
+          "data_type": "character",
+          "udt_name": "bpchar",
+          "max_len": 64,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "usage_date",
+          "data_type": "date",
+          "udt_name": "date",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "idempotency_key",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "decision",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "visitor_quota_events_decision_check",
+          "type": "CHECK",
+          "definition": "CHECK ((decision = ANY (ARRAY['allowed'::text, 'blocked_limit'::text, 'idempotent_replay'::text])))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "visitor_quota_events_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "uq_visitor_quota_events_idem",
+          "type": "UNIQUE",
+          "definition": "UNIQUE (visitor_key_hash, usage_date, idempotency_key)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_visitor_quota_events_idem",
+          "definition": "CREATE UNIQUE INDEX uq_visitor_quota_events_idem ON rtc_app.visitor_quota_events USING btree (visitor_key_hash, usage_date, idempotency_key)"
+        },
+        {
+          "name": "visitor_quota_events_pkey",
+          "definition": "CREATE UNIQUE INDEX visitor_quota_events_pkey ON rtc_app.visitor_quota_events USING btree (id)"
+        }
+      ],
+      "policies": [],
+      "grants": []
+    },
+    {
+      "schema": "rtc_app",
+      "table": "visitor_sessions",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 16384,
+      "column_count": 6,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "session_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "pos": 2,
+          "name": "visitor_key_hash",
+          "data_type": "character",
+          "udt_name": "bpchar",
+          "max_len": 64,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "turnstile_verified",
+          "data_type": "boolean",
+          "udt_name": "bool",
+          "max_len": null,
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "pos": 4,
+          "name": "issued_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "pos": 5,
+          "name": "expires_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "(now() + '24:00:00'::interval)"
+        },
+        {
+          "pos": 6,
+          "name": "revoked_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "visitor_sessions_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (session_id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_visitor_sessions_expires",
+          "definition": "CREATE INDEX idx_visitor_sessions_expires ON rtc_app.visitor_sessions USING btree (expires_at)"
+        },
+        {
+          "name": "visitor_sessions_pkey",
+          "definition": "CREATE UNIQUE INDEX visitor_sessions_pkey ON rtc_app.visitor_sessions USING btree (session_id)"
+        }
+      ],
+      "policies": [],
+      "grants": []
+    },
+    {
+      "schema": "rtc_app",
+      "table": "visitor_usage_daily",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 40960,
+      "column_count": 7,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 2,
+          "name": "visitor_key_hash",
+          "data_type": "character",
+          "udt_name": "bpchar",
+          "max_len": 64,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "usage_date",
+          "data_type": "date",
+          "udt_name": "date",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "confirmed_count",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "pos": 5,
+          "name": "daily_limit",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": false,
+          "default": "2"
+        },
+        {
+          "pos": 6,
+          "name": "blocked_attempts",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "pos": 7,
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "visitor_usage_daily_blocked_attempts_check",
+          "type": "CHECK",
+          "definition": "CHECK ((blocked_attempts >= 0))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "visitor_usage_daily_confirmed_count_check",
+          "type": "CHECK",
+          "definition": "CHECK ((confirmed_count >= 0))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "visitor_usage_daily_daily_limit_check",
+          "type": "CHECK",
+          "definition": "CHECK ((daily_limit > 0))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "visitor_usage_daily_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "uq_visitor_usage_daily_key_date",
+          "type": "UNIQUE",
+          "definition": "UNIQUE (visitor_key_hash, usage_date)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_visitor_usage_daily_key_date",
+          "definition": "CREATE UNIQUE INDEX uq_visitor_usage_daily_key_date ON rtc_app.visitor_usage_daily USING btree (visitor_key_hash, usage_date)"
+        },
+        {
+          "name": "visitor_usage_daily_pkey",
+          "definition": "CREATE UNIQUE INDEX visitor_usage_daily_pkey ON rtc_app.visitor_usage_daily USING btree (id)"
+        }
+      ],
+      "policies": [],
+      "grants": []
+    }
+  ],
+  "rtc_staging_detailed_inventory": [
+    {
+      "schema": "rtc_staging",
+      "table": "import_raw_rows",
+      "rls_enabled": false,
+      "rls_forced": false,
+      "total_bytes": 32768,
+      "column_count": 7,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 2,
+          "name": "tenant_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "import_id",
+          "data_type": "uuid",
+          "udt_name": "uuid",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "row_number",
+          "data_type": "integer",
+          "udt_name": "int4",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "raw_data",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "expires_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "(now() + '24:00:00'::interval)"
+        },
+        {
+          "pos": 7,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "import_raw_rows_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_staging_import_raw_expires",
+          "definition": "CREATE INDEX idx_staging_import_raw_expires ON rtc_staging.import_raw_rows USING btree (expires_at)"
+        },
+        {
+          "name": "idx_staging_import_raw_tenant_import",
+          "definition": "CREATE INDEX idx_staging_import_raw_tenant_import ON rtc_staging.import_raw_rows USING btree (tenant_id, import_id)"
+        },
+        {
+          "name": "import_raw_rows_pkey",
+          "definition": "CREATE UNIQUE INDEX import_raw_rows_pkey ON rtc_staging.import_raw_rows USING btree (id)"
+        }
+      ],
+      "policies": [],
+      "grants": []
+    },
+    {
+      "schema": "rtc_staging",
+      "table": "reference_load_batches",
+      "rls_enabled": false,
+      "rls_forced": false,
+      "total_bytes": 16384,
+      "column_count": 9,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "batch_id",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 2,
+          "name": "source_tag",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "source_commit_sha",
+          "data_type": "character",
+          "udt_name": "bpchar",
+          "max_len": 40,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "sqlite_sha256",
+          "data_type": "character",
+          "udt_name": "bpchar",
+          "max_len": 64,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "status",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "expected_counts",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 7,
+          "name": "validated_counts",
+          "data_type": "jsonb",
+          "udt_name": "jsonb",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 8,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "pos": 9,
+          "name": "finished_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "reference_load_batches_status_check",
+          "type": "CHECK",
+          "definition": "CHECK ((status = ANY (ARRAY['validating'::text, 'ready'::text, 'promoted'::text, 'aborted'::text])))",
+          "ref_schema": null,
+          "ref_table": null
+        },
+        {
+          "name": "reference_load_batches_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (batch_id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "reference_load_batches_pkey",
+          "definition": "CREATE UNIQUE INDEX reference_load_batches_pkey ON rtc_staging.reference_load_batches USING btree (batch_id)"
+        }
+      ],
+      "policies": [],
+      "grants": []
+    },
+    {
+      "schema": "rtc_staging",
+      "table": "reference_validation_errors",
+      "rls_enabled": false,
+      "rls_forced": false,
+      "total_bytes": 16384,
+      "column_count": 6,
+      "columns": [
+        {
+          "pos": 1,
+          "name": "error_id",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 2,
+          "name": "batch_id",
+          "data_type": "bigint",
+          "udt_name": "int8",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 3,
+          "name": "table_name",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 4,
+          "name": "record_key",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": true,
+          "default": null
+        },
+        {
+          "pos": 5,
+          "name": "error_message",
+          "data_type": "text",
+          "udt_name": "text",
+          "max_len": null,
+          "nullable": false,
+          "default": null
+        },
+        {
+          "pos": 6,
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "udt_name": "timestamptz",
+          "max_len": null,
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "reference_validation_errors_batch_id_fkey",
+          "type": "FOREIGN KEY",
+          "definition": "FOREIGN KEY (batch_id) REFERENCES rtc_staging.reference_load_batches(batch_id) ON DELETE CASCADE",
+          "ref_schema": "rtc_staging",
+          "ref_table": "reference_load_batches"
+        },
+        {
+          "name": "reference_validation_errors_pkey",
+          "type": "PRIMARY KEY",
+          "definition": "PRIMARY KEY (error_id)",
+          "ref_schema": null,
+          "ref_table": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "reference_validation_errors_pkey",
+          "definition": "CREATE UNIQUE INDEX reference_validation_errors_pkey ON rtc_staging.reference_validation_errors USING btree (error_id)"
+        }
+      ],
+      "policies": [],
+      "grants": []
+    }
+  ],
+  "rtc_reference_tables_summary": [
+    {
+      "table": "aliquota_ad_valorem",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 40960
+    },
+    {
+      "table": "aliquota_referencia",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 24576
+    },
+    {
+      "table": "anexo",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 270336
+    },
+    {
+      "table": "classificacao_tributaria",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 188416
+    },
+    {
+      "table": "excecao_ncm_aplicavel",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 65536
+    },
+    {
+      "table": "fundamentacao_classificacao",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 73728
+    },
+    {
+      "table": "fundamentacao_legal",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 212992
+    },
+    {
+      "table": "grupo_dfe",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 32768
+    },
+    {
+      "table": "municipio",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 663552
+    },
+    {
+      "table": "ncm",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 5505024
+    },
+    {
+      "table": "ncm_aplicavel",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 319488
+    },
+    {
+      "table": "percentual_reducao",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 122880
+    },
+    {
+      "table": "reference_releases",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 122880
+    },
+    {
+      "table": "reference_sync_logs",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 81920
+    },
+    {
+      "table": "situacao_tributaria",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 65536
+    },
+    {
+      "table": "tipo_dfe",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 32768
+    },
+    {
+      "table": "tipo_dfe_classificacao",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 122880
+    },
+    {
+      "table": "tomador_especifico",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 32768
+    },
+    {
+      "table": "tratamento_classificacao",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 73728
+    },
+    {
+      "table": "tratamento_tributario",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 65536
+    },
+    {
+      "table": "tributo",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 32768
+    },
+    {
+      "table": "tributo_situacao_tributaria",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 40960
+    },
+    {
+      "table": "uf",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 32768
+    },
+    {
+      "table": "versao_base_dado",
+      "rls_enabled": true,
+      "rls_forced": true,
+      "total_bytes": 65536
+    }
+  ],
+  "matriz_aderencia_etapa_6": [
+    {
+      "dominio": "Organização",
+      "id": "REQ-ORG-01",
+      "requisito": "Empresas (identificação da organização, CNPJ, regime tributário, atividade, status ativo)",
+      "estrutura_existente": "rtc_app.organizations (id, legal_name, trade_name, cnpj, tax_regime, activity_type, is_active, created_at, updated_at)",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql",
+      "teste_existente": "test_supabase_local_security_and_perf.py (inserção básica Org A/Org B)",
+      "resultado": "PARCIALMENTE_ATENDIDO",
+      "lacuna": "CNPJ sem validação de formato/unicidade opcional; ausência de trigger de atualização automática de updated_at; sem política RLS de UPDATE para admin da organização.",
+      "recomendacao": "Adicionar trigger de updated_at, normalização/validação de CNPJ (quando preenchido) e política controlada de atualização apenas para role='admin'."
+    },
+    {
+      "dominio": "Organização",
+      "id": "REQ-ORG-02",
+      "requisito": "Estabelecimentos por empresa (CNPJ, UF, município, tipo de empresa)",
+      "estrutura_existente": "rtc_app.establishments (id, tenant_id, cnpj, uf_cd, municipio_cd, establishment_type, is_active, created_at)",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql",
+      "teste_existente": "Nenhum teste específico",
+      "resultado": "PARCIALMENTE_ATENDIDO",
+      "lacuna": "Sem índice em tenant_id; sem campo de nome/apelido do estabelecimento e sem updated_at; sem teste de constraint/RLS dedicado.",
+      "recomendacao": "Criar índice em (tenant_id), incluir coluna opcional name/updated_at e cobrir com testes de RLS/constraints."
+    },
+    {
+      "dominio": "Organização",
+      "id": "REQ-ORG-03",
+      "requisito": "Associação entre usuários e empresas (tenant_id, papéis, convite, ativação)",
+      "estrutura_existente": "rtc_app.organization_members (id, tenant_id, user_id, role IN ('admin','analyst','viewer'), is_active, invited_by, created_at; UNIQUE(tenant_id, user_id))",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql",
+      "teste_existente": "test_supabase_local_security_and_perf.py (usuário ativo, desativado e sem vínculo)",
+      "resultado": "PARCIALMENTE_ATENDIDO",
+      "lacuna": "O papel role ('admin','analyst','viewer') existe na tabela mas NÃO é verificado nas policies RLS de escrita (viewer consegue gravar/alterar/deletar dados operacionais).",
+      "recomendacao": "Criar função auxiliar rtc_app.current_user_writable_tenant_ids() (ou verificação por role) para restringir INSERT/UPDATE/DELETE a ('admin','analyst') e aprovações/gestão ao papel devido."
+    },
+    {
+      "dominio": "Produtos",
+      "id": "REQ-PROD-01",
+      "requisito": "Cadastro de produtos por empresa com códigos preservados como texto (Grupo A)",
+      "estrutura_existente": "rtc_app.products (cod_produto_original, descricao_original, descricao_normalizada, ncm_original, ncm_normalizado, cest_original, gtin_ean_original, unidade_medida_original, categoria, marca, origem_produto, finalidade_produto; UNIQUE(tenant_id, cod_produto_original))",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql",
+      "teste_existente": "test_supabase_local_security_and_perf.py (RLS de leitura e insert cruzado em products)",
+      "resultado": "PARCIALMENTE_ATENDIDO",
+      "lacuna": "Ausência de unidade_medida_normalizada (Seção 8.2 exige original e normalizado); sem índices em (tenant_id, ncm_normalizado) e (tenant_id, establishment_id); sem trigger de updated_at.",
+      "recomendacao": "Adicionar unidade_medida_normalizada, índices operacionais e trigger de updated_at; confirmar com o responsável se unicidade permanece por (tenant_id, cod_produto_original)."
+    },
+    {
+      "dominio": "Produtos",
+      "id": "REQ-PROD-02",
+      "requisito": "Finalidade, atributos complementares e procedência da informação (alinhado ao motor determinístico)",
+      "estrutura_existente": "rtc_app.products.finalidade_produto (CHECK em minúsculas) + rtc_app.product_attributes (attribute_key, attribute_value, source)",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql",
+      "teste_existente": "Nenhum teste de integração em product_attributes",
+      "resultado": "PARCIALMENTE_ATENDIDO",
+      "lacuna": "Incompatibilidade de caixa entre CHECK de finalidade_produto ('alimentacao_humana') e enum do motor ('ALIMENTACAO_HUMANA'); faltam atributos estruturados/padronizados para destinacao_animal, tipo_destinacao_animal, origem_informacao_finalidade e status_verificacao_finalidade (Etapas 5B.2/5C.2.2).",
+      "recomendacao": "Padronizar o contrato de domínio entre rtc_app.products/product_attributes e ProductInput (incluindo procedência e verificação da finalidade) antes ou junto à Etapa 7."
+    },
+    {
+      "dominio": "Produtos",
+      "id": "REQ-PROD-03",
+      "requisito": "Histórico cadastral de produtos",
+      "estrutura_existente": "Apenas created_at/updated_at em rtc_app.products (sem tabela de histórico/snapshots)",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql",
+      "teste_existente": "Nenhum",
+      "resultado": "NAO_ATENDIDO",
+      "lacuna": "Não existe tabela de histórico cadastral (ex.: product_versions/product_history) nem registro automático de alterações cadastrais de produtos (atualizações sobrescrevem o registro sem histórico).",
+      "recomendacao": "Definir estratégia de histórico cadastral (snapshot em import_rows/analysis_products ou tabela product_history com trigger) conforme requisito de rastreabilidade."
+    },
+    {
+      "dominio": "Importações",
+      "id": "REQ-IMP-01",
+      "requisito": "Identificação da importação, arquivo (.xlsx e .csv), hash, tamanho (5 MB), usuário, empresa, data, versão do template e status",
+      "estrutura_existente": "rtc_app.imports (tenant_id, uploaded_by, file_name, file_ext, file_size_bytes <= 5242880, file_sha256, template_version, total_rows <= 100, accepted_rows, rejected_rows, status, created_at)",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql",
+      "teste_existente": "test_security_controls.py (validação em memória de .xlsx; sem teste de INSERT em rtc_app.imports)",
+      "resultado": "PARCIALMENTE_ATENDIDO",
+      "lacuna": "BLOQUEADOR PARA ETAPA 7: CHECK (file_ext IN ('xlsx')) rejeita arquivos .csv exigidos nas Seções 1.2, 3.4, 8.5 e Etapa 7. Além disso, faltam idempotency_key na importação, establishment_id opcional e índices em (tenant_id, created_at).",
+      "recomendacao": "Alterar constraint em migration dedicada para file_ext IN ('xlsx', 'csv'), adicionar idempotency_key (ou garantir vínculo único com analysis_runs) e criar índices em tenant_id."
+    },
+    {
+      "dominio": "Importações",
+      "id": "REQ-IMP-02",
+      "requisito": "Linhas importadas, preservação de dados originais (Grupo A + Grupo B) e staging temporário com promoção idempotente",
+      "estrutura_existente": "rtc_app.import_rows (raw_payload, group_b_payload, validation_status, validation_messages) + rtc_staging.import_raw_rows (expires_at = NOW() + 24h)",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql; 20261202000300_create_rtc_staging.sql",
+      "teste_existente": "test_supabase_local_security_and_perf.py (apenas bloqueio de exposição de rtc_staging na Data API)",
+      "resultado": "PARCIALMENTE_ATENDIDO",
+      "lacuna": "import_rows não possui UNIQUE(import_id, row_number) nem índice em import_id; rtc_staging.import_raw_rows não possui rotina de limpeza de registros expirados nem FK/validação estrutural.",
+      "recomendacao": "Adicionar UNIQUE(import_id, row_number) e índice em (tenant_id, import_id) em import_rows; implementar função administrativa de expurgo para rtc_staging.import_raw_rows."
+    },
+    {
+      "dominio": "Análises",
+      "id": "REQ-ANA-01",
+      "requisito": "Identificação da execução, versão da base tributária, data de referência, idempotência e histórico de execução",
+      "estrutura_existente": "rtc_app.analysis_runs (tenant_id, import_id, triggered_by, idempotency_key, reference_release_id FK rtc_reference.reference_releases, reference_date, status, ai_enabled, ai_model, calculator_enabled, summary_metrics, started_at, finished_at; UNIQUE(tenant_id, idempotency_key))",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql",
+      "teste_existente": "test_supabase_local_security_and_perf.py (reprodução histórica em rtc_reference, mas sem teste de persistência de analysis_runs)",
+      "resultado": "ATENDIDO",
+      "lacuna": "Sem índice secundário em (tenant_id, started_at DESC) e (import_id); ainda sem testes de integração gravando analysis_runs.",
+      "recomendacao": "Criar índices de consulta por tenant/data e incluir testes de idempotência e vínculo com reference_release_id."
+    },
+    {
+      "dominio": "Análises",
+      "id": "REQ-ANA-02",
+      "requisito": "Resultados por produto e por operação, separando validação técnica, enquadramento, pendências, divergências e evidências",
+      "estrutura_existente": "rtc_app.analysis_products, rtc_app.analysis_operations, rtc_app.evidences, rtc_app.pendencies",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql",
+      "teste_existente": "Nenhum teste de integração persistindo nestas 4 tabelas",
+      "resultado": "PARCIALMENTE_ATENDIDO",
+      "lacuna": "analysis_products não possui colunas estruturadas para validacao_tecnica_receita, resultado_enquadramento, categoria_relatorio, status_diferimento nem tabela/estrutura dedicada de divergências (aba 04_DIVERGENCIAS); faltam índices em analysis_run_id e product_id.",
+      "recomendacao": "Alinhar analysis_products ao contrato do motor determinístico (Etapas 5C.1–5C.2.3), prever armazenamento estruturado de divergências (Grupo B vs referência) e adicionar índices em analysis_run_id/product_id."
+    },
+    {
+      "dominio": "Governança",
+      "id": "REQ-GOV-01",
+      "requisito": "Revisões humanas, responsável pela aprovação e trilha de auditoria imutável",
+      "estrutura_existente": "rtc_app.approvals (analysis_product_id, reviewer_id, decision, notes, decided_at) + rtc_app.audit_events (tenant_id, actor_id, event_type, metadata, created_at)",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql",
+      "teste_existente": "Nenhum teste específico",
+      "resultado": "PARCIALMENTE_ATENDIDO",
+      "lacuna": "approvals possui GRANT e POLICY de UPDATE e DELETE para qualquer membro (inclusive viewer), permitindo apagar/alterar histórico de aprovações; audit_events não possui função/trigger para registro de eventos e não tem política de append controlada.",
+      "recomendacao": "Tornar approvals e evidences append-only (revogar UPDATE/DELETE para authenticated), exigir role adequado para aprovar e criar função SECURITY DEFINER para gravar audit_events."
+    },
+    {
+      "dominio": "Governança",
+      "id": "REQ-GOV-02",
+      "requisito": "Controle atômico de cotas do piloto (3 análises/usuário/dia em America/Bahia, idempotência e estorno por falha técnica)",
+      "estrutura_existente": "Tabela rtc_app.analysis_usage_daily (daily_limit DEFAULT 3) SEM função atômica; função atômica existe apenas para visitantes (consume_visitor_daily_quota, limite 2/dia)",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql; 20261202000400_visitor_quota_and_controls.sql",
+      "teste_existente": "test_concurrent_visitor_quota_10_requests_allows_exactly_2 (apenas visitante, NÃO piloto)",
+      "resultado": "NAO_ATENDIDO",
+      "lacuna": "Não existe RPC/função atômica (FOR UPDATE) para consumir cota diária do piloto empresarial em analysis_usage_daily, nem tabela de eventos/idempotência para usuários autenticados, nem mecanismo de estorno por falha técnica comprovada (Seção 3.4).",
+      "recomendacao": "Criar tabela analysis_quota_events e funções atômicas SECURITY DEFINER consume_pilot_daily_quota (3/dia, America/Bahia, idempotente) e refund_pilot_daily_quota (estorno por falha técnica), com teste concorrente dedicado."
+    },
+    {
+      "dominio": "Governança",
+      "id": "REQ-GOV-03",
+      "requisito": "Retenção e descarte controlado de dados temporários e resultados",
+      "estrutura_existente": "Apenas expires_at (24h) em rtc_staging.import_raw_rows e visitor_sessions/anon_visitor_registry",
+      "migration_responsavel": "20261202000300_create_rtc_staging.sql; 20261202000400_visitor_quota_and_controls.sql",
+      "teste_existente": "Nenhum teste de expiração/expurgo no banco",
+      "resultado": "PARCIALMENTE_ATENDIDO",
+      "lacuna": "Sem função de limpeza de registros expirados em rtc_staging.import_raw_rows / visitor_sessions; sem metadados de retenção em rtc_app (imports/exports/analysis_runs).",
+      "recomendacao": "Documentar prazos de retenção e criar rotina controlada de expurgo de staging expirado (executada apenas por job/admin)."
+    },
+    {
+      "dominio": "Segurança",
+      "id": "REQ-SEC-01",
+      "requisito": "tenant_id, isolamento multiempresa, RLS habilitada e forçada em todas as tabelas operacionais",
+      "estrutura_existente": "Todas as 20 tabelas de rtc_app com rls_enabled=TRUE e rls_forced=TRUE; 15 tabelas com tenant_id + organizations.id; funções current_user_tenant_ids() e is_active_rtc_user() rejeitando is_anonymous=true e organizations.is_active=false",
+      "migration_responsavel": "20261202000200_create_rtc_app.sql; 20261202000400_visitor_quota_and_controls.sql",
+      "teste_existente": "test_real_jwt_auth_and_seven_rls_profiles (7 perfis reais em products, rtc_reference e rtc_staging)",
+      "resultado": "PARCIALMENTE_ATENDIDO",
+      "lacuna": "Isolamento entre tenants funciona, mas: (a) falta diferenciação de papel viewer vs analyst/admin nas policies de escrita; (b) FKs internas não são compostas com tenant_id (risco sob bypass de RLS); (c) testes RLS cobrem apenas products, não as demais tabelas operacionais.",
+      "recomendacao": "Restringir escrita por role nas policies RLS, expandir testes negativos cross-tenant para establishments, imports, import_rows, analysis_runs, analysis_products, pendencies e approvals."
+    },
+    {
+      "dominio": "Segurança",
+      "id": "REQ-SEC-02",
+      "requisito": "Proteção de rtc_reference (somente leitura para membros ativos) e privacidade de rtc_staging (não exposto na Data API)",
+      "estrutura_existente": "rtc_reference: 24/24 tabelas com RLS+FORCE RLS, policy is_active_rtc_user(), somente SELECT para authenticated, zero grants para anon. rtc_staging: não listado em supabase/config.jsonc api.schemas, zero grants para anon/authenticated.",
+      "migration_responsavel": "20261202000100_create_rtc_reference.sql; 20261202000200_create_rtc_app.sql; 20261202000300_create_rtc_staging.sql",
+      "teste_existente": "test_real_jwt_auth_and_seven_rls_profiles (valida leitura rtc_reference e bloqueio HTTP de rtc_staging)",
+      "resultado": "ATENDIDO",
+      "lacuna": "Observação menor de defesa em profundidade: tabelas de rtc_staging não têm RLS habilitada (mitigado por ausência total de grants e não exposição na Data API).",
+      "recomendacao": "Manter rtc_staging fora de api.schemas e sem grants; opcionalmente habilitar RLS sem policies em rtc_staging como camada extra."
+    }
+  ],
+  "resumo_aderencia": {
+    "ATENDIDO": 2,
+    "PARCIALMENTE_ATENDIDO": 11,
+    "NAO_ATENDIDO": 2,
+    "NAO_APLICAVEL": 0
+  },
+  "testes_executados": {
+    "comando": ".\\.venv\\Scripts\\python.exe -m pytest -v tests/integration/test_supabase_local_security_and_perf.py tests/security/test_security_controls.py",
+    "total_passaram": 24,
+    "total_falharam": 0,
+    "duracao_segundos": 3.26
+  },
+  "conclusao_aceite_etapa_6": "APROVADO_COM_RESSALVAS_REQUER_AJUSTES_ANTES_DA_ETAPA_7"
+}

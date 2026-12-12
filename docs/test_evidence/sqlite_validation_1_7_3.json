@@ -1,0 +1,1003 @@
+{
+  "file": {
+    "path": "C:\\Meus Projetos\\Python\\Aplicativos\\Serwer\\Desktop\\RTC-Fontes-Oficiais\\calculadora-rtc-regime-regular\\calculadora\\db\\calculadora-pro.db",
+    "size_bytes": 5656576,
+    "size_mb": 5.39,
+    "sha256": "2106EFF0E4FBAAC61BEE183A1F3A00914FE07BAACC2D361F091F8C794439CD52",
+    "sqlite_version": "3.45.3",
+    "page_size": 4096,
+    "page_count": 1381,
+    "freelist_count": 0
+  },
+  "pragmas": {
+    "integrity_check": [
+      "ok"
+    ],
+    "foreign_key_check_errors": 0,
+    "foreign_key_check_details": []
+  },
+  "counts": {
+    "total_tables_including_flyway": 57,
+    "business_tables": 56,
+    "total_indexes": 121,
+    "total_business_rows": 30718,
+    "rtc_18_rows": 19341,
+    "rtc_22_rows": 25062
+  },
+  "dbstat_available": false,
+  "dbstat_summary": {
+    "error": "no such table: dbstat"
+  },
+  "flyway": {
+    "total_entries": 74,
+    "failed_entries": 0,
+    "last5": [
+      {
+        "installed_rank": 74,
+        "version": "0074",
+        "description": "ajustes vigencia cindop",
+        "type": "SQL",
+        "script": "manutencao/V0074__ajustes_vigencia_cindop.sql",
+        "success": 1
+      },
+      {
+        "installed_rank": 73,
+        "version": "0073",
+        "description": "nova tabela cclasstrib 30 10 2026",
+        "type": "SQL",
+        "script": "manutencao/V0073__nova_tabela_cclasstrib_30_10_2026.sql",
+        "success": 1
+      },
+      {
+        "installed_rank": 72,
+        "version": "0072",
+        "description": "atualizacao nbs",
+        "type": "SQL",
+        "script": "manutencao/V0072__atualizacao_nbs.sql",
+        "success": 1
+      },
+      {
+        "installed_rank": 71,
+        "version": "0071",
+        "description": "calculo simples nacional nfe nfse",
+        "type": "SQL",
+        "script": "manutencao/V0071__calculo_simples_nacional_nfe_nfse.sql",
+        "success": 1
+      },
+      {
+        "installed_rank": 70,
+        "version": "0070",
+        "description": "atualizacao vigencia ncm",
+        "type": "SQL",
+        "script": "manutencao/V0070__atualizacao_vigencia_ncm.sql",
+        "success": 1
+      }
+    ]
+  },
+  "versao_base_dado": {
+    "total_entries": 74,
+    "last5": [
+      {
+        "VRBD_ID": 74,
+        "VRBD_DATA": "2026-11-26 00:00:00",
+        "VRBD_VERSAO_BASE_DADO": "V0074",
+        "VRBD_DESCRICAO": "Ajusta as vigências das tabelas CLASSIF_NBS_INDOP_LC e INDICADOR_OPERACAO_IBS_CBS."
+      },
+      {
+        "VRBD_ID": 73,
+        "VRBD_DATA": "2026-11-09 00:00:00",
+        "VRBD_VERSAO_BASE_DADO": "V0073",
+        "VRBD_DESCRICAO": "Nova tabela de Classificações Tributárias (IT 2025.002 v.1.71), publicada em 30/10/2026."
+      },
+      {
+        "VRBD_ID": 72,
+        "VRBD_DATA": "2026-11-04 00:00:00",
+        "VRBD_VERSAO_BASE_DADO": "V0072",
+        "VRBD_DESCRICAO": "Atualiza a tabela NBS conforme arquivo nbs2-0.csv disponibilizado na base MDIC"
+      },
+      {
+        "VRBD_ID": 71,
+        "VRBD_DATA": "2026-10-20 00:00:00",
+        "VRBD_VERSAO_BASE_DADO": "V0071",
+        "VRBD_DESCRICAO": "Cálculo do Simples Nacional para todos os documentos fiscais (NF-e e NFS-e no mesmo contrato): vocabulário do regime, precisão da alíquota, máximo de itens e Imposto Seletivo por documento; regime de apuração identificado por código neutro; enquadramento dos campos de regime do documento; efeito do tpRBSN na NFS-e; indicadores de ISS no catálogo de atividades; e situações do ISS que escolhem o par de alíquotas com ou sem redistribuição do ISS."
+      },
+      {
+        "VRBD_ID": 70,
+        "VRBD_DATA": "2026-10-21 00:00:00",
+        "VRBD_VERSAO_BASE_DADO": "V0070",
+        "VRBD_DESCRICAO": "Atualiza a tabela NCM aplicando as vigências conforme o sistema Classif"
+      }
+    ]
+  },
+  "v0073": {
+    "cltr_updated": [
+      {
+        "CLTR_ID": 72,
+        "CLTR_CD": "410003",
+        "CLTR_DESCRICAO": "Doações e amostras grátis sem contraprestação em benefício do doador",
+        "CLTR_DATA_ATUALIZACAO": "2026-10-08"
+      },
+      {
+        "CLTR_ID": 95,
+        "CLTR_CD": "410026",
+        "CLTR_DESCRICAO": "Doação e amostras grátis com anulação de crédito",
+        "CLTR_DATA_ATUALIZACAO": "2026-10-08"
+      },
+      {
+        "CLTR_ID": 96,
+        "CLTR_CD": "410999",
+        "CLTR_DESCRICAO": "Operações não onerosas sem previsão de tributação, não especificadas anteriormente",
+        "CLTR_DATA_ATUALIZACAO": "2026-10-08"
+      }
+    ],
+    "tdcl_inserted": [
+      {
+        "TDCL_ID": 446,
+        "TDCL_CLTR_ID": 72,
+        "TDCL_TPDF_ID": 17,
+        "TDCL_INICIO_VIGENCIA": "2026-01-01",
+        "TDCL_FIM_VIGENCIA": null
+      },
+      {
+        "TDCL_ID": 447,
+        "TDCL_CLTR_ID": 96,
+        "TDCL_TPDF_ID": 17,
+        "TDCL_INICIO_VIGENCIA": "2026-01-01",
+        "TDCL_FIM_VIGENCIA": null
+      }
+    ],
+    "encm_67_count_should_be_0": 0,
+    "encm_66_preserved": [
+      {
+        "ENCM_ID": 66,
+        "ENCM_NCM_CD": "07095",
+        "ENCM_NCMA_ID": 983,
+        "ENCM_INICIO_VIGENCIA": "2026-01-01",
+        "ENCM_FIM_VIGENCIA": null
+      }
+    ]
+  },
+  "v0074": {
+    "cnil_2026_11_30_remaining": 0,
+    "cnil_2026_12_06_updated": 1677,
+    "cnil_2026_12_01_remaining": 0,
+    "cnil_2026_12_07_updated": 1603,
+    "ioic_2026_11_30_remaining": 0,
+    "ioic_2026_12_06_updated": 26,
+    "ioic_2026_12_01_remaining": 0,
+    "ioic_2026_12_07_updated": 40
+  },
+  "after_migrate": {
+    "aare_valor_notnull": 0,
+    "aadv_valor_notnull": 0,
+    "is_aare_total": 2,
+    "is_aare_null": 2,
+    "is_aadv_total": 37,
+    "is_aadv_null": 37
+  },
+  "v0015": {
+    "aliquota_padrao_rows": 0
+  },
+  "v0056": {
+    "trtr_43": [
+      {
+        "TRTR_ID": 43,
+        "TRTR_DESCRICAO": "Alíquota fixa fictícia",
+        "TRTR_INICIO_VIGENCIA": "2026-01-01",
+        "TRTR_FIM_VIGENCIA": null
+      }
+    ],
+    "trtr_43_links": [
+      {
+        "TRCL_ID": 67,
+        "TRCL_CLTR_ID": 67,
+        "CLTR_CD": "221001",
+        "CLTR_DESCRICAO": "Locação, cessão onerosa ou arrendamento de bem imóvel com alíquota sobre a receita bruta"
+      }
+    ]
+  },
+  "table_stats": {
+    "AJUSTE": {
+      "rows": 0,
+      "col_count": 6,
+      "pks": [
+        "AJST_ID"
+      ],
+      "fks": [
+        {
+          "from": "AJST_TBTO_ID",
+          "table": "TRIBUTO",
+          "to": "TBTO_ID"
+        },
+        {
+          "from": "AJST_CLTR_ID",
+          "table": "CLASSIFICACAO_TRIBUTARIA",
+          "to": "CLTR_ID"
+        }
+      ]
+    },
+    "ALIQUOTA_AD_REM": {
+      "rows": 2,
+      "col_count": 6,
+      "pks": [
+        "AARE_ID"
+      ],
+      "fks": [
+        {
+          "from": "AARE_UNMD_ID",
+          "table": "UNIDADE_MEDIDA",
+          "to": "UNMD_ID"
+        },
+        {
+          "from": "AARE_TBTO_ID",
+          "table": "TRIBUTO",
+          "to": "TBTO_ID"
+        }
+      ]
+    },
+    "ALIQUOTA_AD_REM_PRODUTO": {
+      "rows": 3,
+      "col_count": 5,
+      "pks": [
+        "AARP_ID"
+      ],
+      "fks": [
+        {
+          "from": "AARP_AARE_ID",
+          "table": "ALIQUOTA_AD_REM",
+          "to": "AARE_ID"
+        },
+        {
+          "from": "AARP_NCM_CD",
+          "table": "NCM",
+          "to": "NCM_CD"
+        }
+      ]
+    },
+    "ALIQUOTA_AD_REM_SERVICO": {
+      "rows": 0,
+      "col_count": 5,
+      "pks": [
+        "AARS_ID"
+      ],
+      "fks": [
+        {
+          "from": "AARS_NBS_CD",
+          "table": "NBS",
+          "to": "NBS_CD"
+        },
+        {
+          "from": "AARS_AARE_ID",
+          "table": "ALIQUOTA_AD_REM",
+          "to": "AARE_ID"
+        }
+      ]
+    },
+    "ALIQUOTA_AD_VALOREM": {
+      "rows": 46,
+      "col_count": 6,
+      "pks": [
+        "AADV_ID"
+      ],
+      "fks": [
+        {
+          "from": "AADV_TBTO_ID",
+          "table": "TRIBUTO",
+          "to": "TBTO_ID"
+        },
+        {
+          "from": "AADV_CLTR_ID",
+          "table": "CLASSIFICACAO_TRIBUTARIA",
+          "to": "CLTR_ID"
+        }
+      ]
+    },
+    "ALIQUOTA_AD_VALOREM_PRODUTO": {
+      "rows": 331,
+      "col_count": 5,
+      "pks": [
+        "AAVP_ID"
+      ],
+      "fks": [
+        {
+          "from": "AAVP_AADV_ID",
+          "table": "ALIQUOTA_AD_VALOREM",
+          "to": "AADV_ID"
+        },
+        {
+          "from": "AAVP_NCM_CD",
+          "table": "NCM",
+          "to": "NCM_CD"
+        }
+      ]
+    },
+    "ALIQUOTA_AD_VALOREM_SERVICO": {
+      "rows": 0,
+      "col_count": 5,
+      "pks": [
+        "AAVS_ID"
+      ],
+      "fks": [
+        {
+          "from": "AAVS_AADV_ID",
+          "table": "ALIQUOTA_AD_VALOREM",
+          "to": "AADV_ID"
+        },
+        {
+          "from": "AAVS_NBS_CD",
+          "table": "NBS",
+          "to": "NBS_CD"
+        }
+      ]
+    },
+    "ALIQUOTA_PADRAO": {
+      "rows": 0,
+      "col_count": 8,
+      "pks": [
+        "ALPA_ID"
+      ],
+      "fks": [
+        {
+          "from": "ALPA_UF_CD",
+          "table": "UF",
+          "to": "UF_CD"
+        },
+        {
+          "from": "ALPA_MUNI_CD",
+          "table": "MUNICIPIO",
+          "to": "MUNI_CD"
+        },
+        {
+          "from": "ALPA_ALRE_ID",
+          "table": "ALIQUOTA_REFERENCIA",
+          "to": "ALRE_ID"
+        }
+      ]
+    },
+    "ALIQUOTA_REFERENCIA": {
+      "rows": 3,
+      "col_count": 5,
+      "pks": [
+        "ALRE_ID"
+      ],
+      "fks": [
+        {
+          "from": "ALRE_TBTO_ID",
+          "table": "TRIBUTO",
+          "to": "TBTO_ID"
+        }
+      ]
+    },
+    "ANEXO": {
+      "rows": 821,
+      "col_count": 7,
+      "pks": [
+        "ANXO_ID"
+      ],
+      "fks": []
+    },
+    "APROPRIACAO_CREDITO_ADQUIRENTE": {
+      "rows": 0,
+      "col_count": 6,
+      "pks": [
+        "APCA_ID"
+      ],
+      "fks": [
+        {
+          "from": "APCA_TBTO_ID",
+          "table": "TRIBUTO",
+          "to": "TBTO_ID"
+        },
+        {
+          "from": "APCA_CLTR_ID",
+          "table": "CLASSIFICACAO_TRIBUTARIA",
+          "to": "CLTR_ID"
+        },
+        {
+          "from": "APCA_FDLG_ID",
+          "table": "FUNDAMENTACAO_LEGAL",
+          "to": "FDLG_ID"
+        }
+      ]
+    },
+    "ATIVIDADE_SIMPLES_NACIONAL": {
+      "rows": 15,
+      "col_count": 13,
+      "pks": [
+        "ATSN_ID"
+      ],
+      "fks": []
+    },
+    "ATOR": {
+      "rows": 90,
+      "col_count": 6,
+      "pks": [
+        "ATOR_ID"
+      ],
+      "fks": [
+        {
+          "from": "ATOR_GRAT_ID",
+          "table": "GRUPO_ATOR",
+          "to": "GRAT_ID"
+        }
+      ]
+    },
+    "ATOR_CLASSIFICACAO": {
+      "rows": 146,
+      "col_count": 6,
+      "pks": [
+        "ATCL_ID"
+      ],
+      "fks": [
+        {
+          "from": "ATCL_ATOR_ID",
+          "table": "ATOR",
+          "to": "ATOR_ID"
+        },
+        {
+          "from": "ATCL_CLTR_ID",
+          "table": "CLASSIFICACAO_TRIBUTARIA",
+          "to": "CLTR_ID"
+        }
+      ]
+    },
+    "ATOR_CLASSIFICACAO_FUNDAMENTACAO": {
+      "rows": 0,
+      "col_count": 5,
+      "pks": [
+        "ATCF_ID"
+      ],
+      "fks": [
+        {
+          "from": "ATCF_ATCL_ID",
+          "table": "ATOR_CLASSIFICACAO",
+          "to": "ATCL_ID"
+        },
+        {
+          "from": "ATCF_FDLG_ID",
+          "table": "FUNDAMENTACAO_LEGAL",
+          "to": "FDLG_ID"
+        }
+      ]
+    },
+    "CLASSIFICACAO_TRIBUTARIA": {
+      "rows": 202,
+      "col_count": 26,
+      "pks": [
+        "CLTR_ID"
+      ],
+      "fks": [
+        {
+          "from": "CLTR_TMES_ID",
+          "table": "TOMADOR_ESPECIFICO",
+          "to": "TMES_ID"
+        },
+        {
+          "from": "CLTR_SITR_ID",
+          "table": "SITUACAO_TRIBUTARIA",
+          "to": "SITR_ID"
+        }
+      ]
+    },
+    "CLASSIF_NBS_INDOP_LC": {
+      "rows": 3280,
+      "col_count": 9,
+      "pks": [
+        "CNIL_ID"
+      ],
+      "fks": [
+        {
+          "from": "CNIL_CLTR_ID",
+          "table": "CLASSIFICACAO_TRIBUTARIA",
+          "to": "CLTR_ID"
+        },
+        {
+          "from": "CNIL_IOIC_ID",
+          "table": "INDICADOR_OPERACAO_IBS_CBS",
+          "to": "IOIC_ID"
+        },
+        {
+          "from": "CNIL_NBS_CD",
+          "table": "NBS",
+          "to": "NBS_CD"
+        },
+        {
+          "from": "CNIL_LSLC_CD",
+          "table": "LISTA_SERVICOS_LC_116",
+          "to": "LSLC_CD"
+        }
+      ]
+    },
+    "ENQUADRAMENTO_REGIME_SIMPLES_NACIONAL": {
+      "rows": 11,
+      "col_count": 9,
+      "pks": [
+        "ERSN_ID"
+      ],
+      "fks": [
+        {
+          "from": "ERSN_RASN_ID",
+          "table": "REGIME_APURACAO_SIMPLES_NACIONAL",
+          "to": "RASN_ID"
+        }
+      ]
+    },
+    "EXCECAO_AD_REM_PRODUTO": {
+      "rows": 0,
+      "col_count": 5,
+      "pks": [
+        "EARP_ID"
+      ],
+      "fks": [
+        {
+          "from": "EARP_AARP_ID",
+          "table": "ALIQUOTA_AD_REM_PRODUTO",
+          "to": "AARP_ID"
+        },
+        {
+          "from": "EARP_NCM_CD",
+          "table": "NCM",
+          "to": "NCM_CD"
+        }
+      ]
+    },
+    "EXCECAO_AD_REM_SERVICO": {
+      "rows": 0,
+      "col_count": 5,
+      "pks": [
+        "EARS_ID"
+      ],
+      "fks": [
+        {
+          "from": "EARS_AARS_ID",
+          "table": "ALIQUOTA_AD_REM_SERVICO",
+          "to": "AARS_ID"
+        },
+        {
+          "from": "EARS_NBS_CD",
+          "table": "NBS",
+          "to": "NBS_CD"
+        }
+      ]
+    },
+    "EXCECAO_AD_VALOREM_PRODUTO": {
+      "rows": 1,
+      "col_count": 5,
+      "pks": [
+        "EAVP_ID"
+      ],
+      "fks": [
+        {
+          "from": "EAVP_AAVP_ID",
+          "table": "ALIQUOTA_AD_VALOREM_PRODUTO",
+          "to": "AAVP_ID"
+        },
+        {
+          "from": "EAVP_NCM_CD",
+          "table": "NCM",
+          "to": "NCM_CD"
+        }
+      ]
+    },
+    "EXCECAO_AD_VALOREM_SERVICO": {
+      "rows": 0,
+      "col_count": 5,
+      "pks": [
+        "EAVS_ID"
+      ],
+      "fks": [
+        {
+          "from": "EAVS_AAVS_ID",
+          "table": "ALIQUOTA_AD_VALOREM_SERVICO",
+          "to": "AAVS_ID"
+        },
+        {
+          "from": "EAVS_NBS_CD",
+          "table": "NBS",
+          "to": "NBS_CD"
+        }
+      ]
+    },
+    "EXCECAO_NBS_APLICAVEL": {
+      "rows": 0,
+      "col_count": 5,
+      "pks": [
+        "ENBS_ID"
+      ],
+      "fks": [
+        {
+          "from": "ENBS_NBSA_ID",
+          "table": "NBS_APLICAVEL",
+          "to": "NBSA_ID"
+        }
+      ]
+    },
+    "EXCECAO_NCM_APLICAVEL": {
+      "rows": 75,
+      "col_count": 5,
+      "pks": [
+        "ENCM_ID"
+      ],
+      "fks": [
+        {
+          "from": "ENCM_NCMA_ID",
+          "table": "NCM_APLICAVEL",
+          "to": "NCMA_ID"
+        }
+      ]
+    },
+    "FUNDAMENTACAO_CLASSIFICACAO": {
+      "rows": 202,
+      "col_count": 5,
+      "pks": [
+        "FDCL_ID"
+      ],
+      "fks": [
+        {
+          "from": "FDCL_FDLG_ID",
+          "table": "FUNDAMENTACAO_LEGAL",
+          "to": "FDLG_ID"
+        },
+        {
+          "from": "FDCL_CLTR_ID",
+          "table": "CLASSIFICACAO_TRIBUTARIA",
+          "to": "CLTR_ID"
+        }
+      ]
+    },
+    "FUNDAMENTACAO_LEGAL": {
+      "rows": 202,
+      "col_count": 6,
+      "pks": [
+        "FDLG_ID"
+      ],
+      "fks": []
+    },
+    "GRUPO_ATOR": {
+      "rows": 17,
+      "col_count": 5,
+      "pks": [
+        "GRAT_ID"
+      ],
+      "fks": []
+    },
+    "GRUPO_DFE": {
+      "rows": 5,
+      "col_count": 4,
+      "pks": [
+        "GRDF_ID"
+      ],
+      "fks": []
+    },
+    "INDICADOR_OPERACAO_IBS_CBS": {
+      "rows": 66,
+      "col_count": 8,
+      "pks": [
+        "IOIC_ID"
+      ],
+      "fks": []
+    },
+    "LISTA_SERVICOS_LC_116": {
+      "rows": 255,
+      "col_count": 4,
+      "pks": [
+        "LSLC_CD"
+      ],
+      "fks": []
+    },
+    "MUNICIPIO": {
+      "rows": 5573,
+      "col_count": 5,
+      "pks": [
+        "MUNI_CD"
+      ],
+      "fks": [
+        {
+          "from": "MUNI_UF_CD",
+          "table": "UF",
+          "to": "UF_CD"
+        }
+      ]
+    },
+    "NBS": {
+      "rows": 1237,
+      "col_count": 5,
+      "pks": [
+        "NBS_CD"
+      ],
+      "fks": []
+    },
+    "NBS_APLICAVEL": {
+      "rows": 118,
+      "col_count": 6,
+      "pks": [
+        "NBSA_ID"
+      ],
+      "fks": [
+        {
+          "from": "NBSA_ANXO_ID",
+          "table": "ANEXO",
+          "to": "ANXO_ID"
+        },
+        {
+          "from": "NBSA_CLTR_ID",
+          "table": "CLASSIFICACAO_TRIBUTARIA",
+          "to": "CLTR_ID"
+        }
+      ]
+    },
+    "NCM": {
+      "rows": 15162,
+      "col_count": 4,
+      "pks": [
+        "NCM_CD"
+      ],
+      "fks": []
+    },
+    "NCM_APLICAVEL": {
+      "rows": 1372,
+      "col_count": 6,
+      "pks": [
+        "NCMA_ID"
+      ],
+      "fks": [
+        {
+          "from": "NCMA_ANXO_ID",
+          "table": "ANEXO",
+          "to": "ANXO_ID"
+        },
+        {
+          "from": "NCMA_CLTR_ID",
+          "table": "CLASSIFICACAO_TRIBUTARIA",
+          "to": "CLTR_ID"
+        }
+      ]
+    },
+    "PERCENTUAL_REDUCAO": {
+      "rows": 519,
+      "col_count": 6,
+      "pks": [
+        "PERE_ID"
+      ],
+      "fks": [
+        {
+          "from": "PERE_TBTO_ID",
+          "table": "TRIBUTO",
+          "to": "TBTO_ID"
+        },
+        {
+          "from": "PERE_CLTR_ID",
+          "table": "CLASSIFICACAO_TRIBUTARIA",
+          "to": "CLTR_ID"
+        }
+      ]
+    },
+    "REDUTOR": {
+      "rows": 0,
+      "col_count": 6,
+      "pks": [
+        "RDTO_ID"
+      ],
+      "fks": [
+        {
+          "from": "RDTO_TBTO_ID",
+          "table": "TRIBUTO",
+          "to": "TBTO_ID"
+        },
+        {
+          "from": "RDTO_CLTR_ID",
+          "table": "CLASSIFICACAO_TRIBUTARIA",
+          "to": "CLTR_ID"
+        }
+      ]
+    },
+    "REDUTOR_COMPRA_GOVERNAMENTAL": {
+      "rows": 1,
+      "col_count": 4,
+      "pks": [
+        "RCGO_ID"
+      ],
+      "fks": []
+    },
+    "REGIME_APURACAO_SIMPLES_NACIONAL": {
+      "rows": 5,
+      "col_count": 9,
+      "pks": [
+        "RASN_ID"
+      ],
+      "fks": []
+    },
+    "SITUACAO_ISS_PAR_ALIQUOTA_SIMPLES_NACIONAL": {
+      "rows": 10,
+      "col_count": 8,
+      "pks": [
+        "SIPA_ID"
+      ],
+      "fks": []
+    },
+    "SITUACAO_TRIBUTARIA": {
+      "rows": 25,
+      "col_count": 12,
+      "pks": [
+        "SITR_ID"
+      ],
+      "fks": []
+    },
+    "TIPO_DFE": {
+      "rows": 18,
+      "col_count": 9,
+      "pks": [
+        "TPDF_ID"
+      ],
+      "fks": [
+        {
+          "from": "TPDF_GRDF_ID",
+          "table": "GRUPO_DFE",
+          "to": "GRDF_ID"
+        }
+      ]
+    },
+    "TIPO_DFE_ATIVIDADE_SIMPLES_NACIONAL": {
+      "rows": 29,
+      "col_count": 5,
+      "pks": [
+        "TDAS_ID"
+      ],
+      "fks": [
+        {
+          "from": "TDAS_TPDF_ID",
+          "table": "TIPO_DFE",
+          "to": "TPDF_ID"
+        },
+        {
+          "from": "TDAS_ATSN_ID",
+          "table": "ATIVIDADE_SIMPLES_NACIONAL",
+          "to": "ATSN_ID"
+        }
+      ]
+    },
+    "TIPO_DFE_CALCULO_SIMPLES_NACIONAL": {
+      "rows": 8,
+      "col_count": 8,
+      "pks": [
+        "TDCS_ID"
+      ],
+      "fks": [
+        {
+          "from": "TDCS_TPDF_ID",
+          "table": "TIPO_DFE",
+          "to": "TPDF_ID"
+        }
+      ]
+    },
+    "TIPO_DFE_CLASSIFICACAO": {
+      "rows": 419,
+      "col_count": 5,
+      "pks": [
+        "TDCL_ID"
+      ],
+      "fks": [
+        {
+          "from": "TDCL_TPDF_ID",
+          "table": "TIPO_DFE",
+          "to": "TPDF_ID"
+        },
+        {
+          "from": "TDCL_CLTR_ID",
+          "table": "CLASSIFICACAO_TRIBUTARIA",
+          "to": "CLTR_ID"
+        }
+      ]
+    },
+    "TIPO_RECEITA_BRUTA_SIMPLES_NACIONAL": {
+      "rows": 14,
+      "col_count": 12,
+      "pks": [
+        "TRBS_ID"
+      ],
+      "fks": []
+    },
+    "TOMADOR_ESPECIFICO": {
+      "rows": 6,
+      "col_count": 4,
+      "pks": [
+        "TMES_ID"
+      ],
+      "fks": []
+    },
+    "TRANSFERENCIA_CBS_ENTE_GOV": {
+      "rows": 6,
+      "col_count": 4,
+      "pks": [
+        "TCEG_ID"
+      ],
+      "fks": []
+    },
+    "TRANSICAO_ALIQUOTA_COMPRA_GOV_SIMPLES_NACIONAL": {
+      "rows": 6,
+      "col_count": 4,
+      "pks": [
+        "TACG_ID"
+      ],
+      "fks": []
+    },
+    "TRATAMENTO_CLASSIFICACAO": {
+      "rows": 202,
+      "col_count": 5,
+      "pks": [
+        "TRCL_ID"
+      ],
+      "fks": [
+        {
+          "from": "TRCL_TRTR_ID",
+          "table": "TRATAMENTO_TRIBUTARIO",
+          "to": "TRTR_ID"
+        },
+        {
+          "from": "TRCL_CLTR_ID",
+          "table": "CLASSIFICACAO_TRIBUTARIA",
+          "to": "CLTR_ID"
+        }
+      ]
+    },
+    "TRATAMENTO_TRIBUTARIO": {
+      "rows": 43,
+      "col_count": 17,
+      "pks": [
+        "TRTR_ID"
+      ],
+      "fks": []
+    },
+    "TRIBUTO": {
+      "rows": 4,
+      "col_count": 6,
+      "pks": [
+        "TBTO_ID"
+      ],
+      "fks": []
+    },
+    "TRIBUTO_SITUACAO_TRIBUTARIA": {
+      "rows": 61,
+      "col_count": 5,
+      "pks": [
+        "TRST_ID"
+      ],
+      "fks": [
+        {
+          "from": "TRST_TBTO_ID",
+          "table": "TRIBUTO",
+          "to": "TBTO_ID"
+        },
+        {
+          "from": "TRST_SITR_ID",
+          "table": "SITUACAO_TRIBUTARIA",
+          "to": "SITR_ID"
+        }
+      ]
+    },
+    "UF": {
+      "rows": 28,
+      "col_count": 3,
+      "pks": [
+        "UF_CD"
+      ],
+      "fks": []
+    },
+    "UNIDADE_MEDIDA": {
+      "rows": 5,
+      "col_count": 6,
+      "pks": [
+        "UNMD_ID"
+      ],
+      "fks": []
+    },
+    "VERSAO_BASE_DADO": {
+      "rows": 74,
+      "col_count": 4,
+      "pks": [
+        "VRBD_ID"
+      ],
+      "fks": []
+    }
+  }
+}

@@ -1,0 +1,1938 @@
+{
+  "generated_at": "2026-12-03T12:30:09.490989+00:00",
+  "source": {
+    "source_repo": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular",
+    "source_tag": "1.7.3",
+    "source_commit_sha": "354241487cc78173aa4836084b4a29c4da29d353",
+    "sqlite_sha256": "2106EFF0E4FBAAC61BEE183A1F3A00914FE07BAACC2D361F091F8C794439CD52",
+    "flyway_max_version": "V0074",
+    "reference_date_used": "2026-06-01"
+  },
+  "official_java_references": [
+    "br.gov.serpro.rtc.domain.repository.NcmAplicavelRepository",
+    "br.gov.serpro.rtc.domain.service.NcmAplicavelService",
+    "br.gov.serpro.rtc.domain.repository.NcmRepository",
+    "br.gov.serpro.rtc.domain.repository.ClassificacaoTributariaRepository",
+    "br.gov.serpro.rtc.domain.repository.TratamentoClassificacaoRepository",
+    "br.gov.serpro.rtc.domain.repository.PercentualReducaoRepository",
+    "br.gov.serpro.rtc.domain.repository.AliquotaReferenciaRepository",
+    "br.gov.serpro.rtc.domain.repository.AliquotaAdValoremProdutoRepository",
+    "br.gov.serpro.rtc.domain.repository.FundamentacaoClassificacaoRepository",
+    "br.gov.serpro.rtc.domain.repository.TipoDfeClassificacaoRepository"
+  ],
+  "official_sql_references": [
+    "flyway/sql/criacao/B0001__sistema_tributario_completo.sql",
+    "flyway/sql/criacao/afterMigrate.sql",
+    "flyway/sql/manutencao/V0015__exclusao_aliquotas_padrao_ficticias.sql",
+    "flyway/sql/manutencao/V0038__deleta_registros_ncm_nbs_aplicavel.sql",
+    "flyway/sql/manutencao/V0053__ajustes_aliquotas.sql",
+    "flyway/sql/manutencao/V0056__novas_aliquotas.sql",
+    "flyway/sql/manutencao/V0073__nova_tabela_cclasstrib_30_10_2026.sql",
+    "flyway/sql/manutencao/V0074__ajustes_vigencia_cindop.sql"
+  ],
+  "statistics": {
+    "ncm_length_distribution": {
+      "2": 96,
+      "4": 957,
+      "5": 1024,
+      "6": 1661,
+      "7": 903,
+      "8": 10521
+    },
+    "ncm_aplicavel_length_distribution": {
+      "2": 68,
+      "4": 372,
+      "5": 38,
+      "6": 85,
+      "7": 17,
+      "8": 792
+    },
+    "excecao_ncm_aplicavel_length_distribution": {
+      "4": 19,
+      "5": 13,
+      "6": 3,
+      "8": 40
+    },
+    "total_classificacoes": 202,
+    "classificacoes_com_ncm_aplicavel": 46,
+    "classificacoes_sem_ncm_aplicavel": 156,
+    "cltr_cd_collision_count": 15,
+    "ncms_8_digits_with_multiple_candidate_cltr": 1270
+  },
+  "tributos": [
+    {
+      "tbto_id": 1,
+      "sigla": "IS",
+      "nome": "Imposto Seletivo",
+      "ente": "UNIÃO",
+      "inicio": "2027-01-01",
+      "fim": null
+    },
+    {
+      "tbto_id": 2,
+      "sigla": "CBS",
+      "nome": "Contribuição Social sobre Bens e Serviços",
+      "ente": "UNIÃO",
+      "inicio": "2026-01-01",
+      "fim": null
+    },
+    {
+      "tbto_id": 3,
+      "sigla": "IBSUF",
+      "nome": "Imposto sobre Bens e Serviços",
+      "ente": "ESTADO",
+      "inicio": "2026-01-01",
+      "fim": null
+    },
+    {
+      "tbto_id": 4,
+      "sigla": "IBSMun",
+      "nome": "Imposto sobre Bens e Serviços",
+      "ente": "MUNICÍPIO",
+      "inicio": "2026-01-01",
+      "fim": null
+    }
+  ],
+  "aliquotas_referencia": [
+    {
+      "alre_id": 1,
+      "tributo": "CBS",
+      "valor": "0.9000",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31"
+    },
+    {
+      "alre_id": 2,
+      "tributo": "IBSUF",
+      "valor": "0.1000",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31"
+    },
+    {
+      "alre_id": 3,
+      "tributo": "IBSMun",
+      "valor": "0.0000",
+      "inicio": "2026-01-01",
+      "fim": "2026-12-31"
+    }
+  ],
+  "cltr_cd_collisions": [
+    {
+      "cltr_cd": "000001",
+      "ocorrencias": [
+        {
+          "cltr_id": 1,
+          "cst": "000",
+          "descricao": "Situações tributadas integralmente pelo IBS e CBS.",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 139,
+          "cst": "000",
+          "descricao": "Primeiro fornecimento a qualquer título de bem",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "000002",
+      "ocorrencias": [
+        {
+          "cltr_id": 2,
+          "cst": "000",
+          "descricao": "Exploração de via",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 140,
+          "cst": "000",
+          "descricao": "Arrematação em leilão público",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "000003",
+      "ocorrencias": [
+        {
+          "cltr_id": 3,
+          "cst": "000",
+          "descricao": "Regime automotivo - projetos incentivados (art. 311)",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 141,
+          "cst": "000",
+          "descricao": "Transferência não onerosa de bem produzido",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "000004",
+      "ocorrencias": [
+        {
+          "cltr_id": 4,
+          "cst": "000",
+          "descricao": "Regime automotivo - projetos incentivados (art. 312)",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 142,
+          "cst": "000",
+          "descricao": "Incorporação do bem ao ativo imobilizado pelo fabricante",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "000005",
+      "ocorrencias": [
+        {
+          "cltr_id": 143,
+          "cst": "000",
+          "descricao": "Consumo do bem pelo fabricante",
+          "tributos": [
+            "IS"
+          ]
+        },
+        {
+          "cltr_id": 185,
+          "cst": "000",
+          "descricao": "Operação com EAC destinado à mistura com gasolina A, mas com saída do biocombustível com destinação diversa",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "000006",
+      "ocorrencias": [
+        {
+          "cltr_id": 144,
+          "cst": "000",
+          "descricao": "Venda direta pelo fabricante ao consumidor final",
+          "tributos": [
+            "IS"
+          ]
+        },
+        {
+          "cltr_id": 195,
+          "cst": "000",
+          "descricao": "Situações tributadas integralmente pelo IBS e CBS realizadas por autônomo",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "200001",
+      "ocorrencias": [
+        {
+          "cltr_id": 12,
+          "cst": "200",
+          "descricao": "Serviços de transporte de bens até as zonas de processamento de exportação e bens exportados a partir das zonas de processamento de exportação",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 151,
+          "cst": "200",
+          "descricao": "Remessa para filial/depósito fechado",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "200002",
+      "ocorrencias": [
+        {
+          "cltr_id": 13,
+          "cst": "200",
+          "descricao": "Fornecimento ou importação para produtor rural não contribuinte ou TAC",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 152,
+          "cst": "200",
+          "descricao": "Remessa para terceiro para processamento e industrialização",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "200003",
+      "ocorrencias": [
+        {
+          "cltr_id": 14,
+          "cst": "200",
+          "descricao": "Vendas de produtos destinados à alimentação humana (Anexo I)",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 153,
+          "cst": "200",
+          "descricao": "Remessa para adquirente por conta e ordem do fabricante",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "200004",
+      "ocorrencias": [
+        {
+          "cltr_id": 15,
+          "cst": "200",
+          "descricao": "Fornecimento de dispositivos médicos (Anexo XII)",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 154,
+          "cst": "200",
+          "descricao": "Remessa para venda fora do estabelecimento",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "200005",
+      "ocorrencias": [
+        {
+          "cltr_id": 16,
+          "cst": "200",
+          "descricao": "Fornecimento de dispositivos médicos para órgãos da administração pública e entidades de saúde imunes (Anexo IV)",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 155,
+          "cst": "200",
+          "descricao": "Retorno de mercadoria enviada para processamento/industrialização",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "200006",
+      "ocorrencias": [
+        {
+          "cltr_id": 17,
+          "cst": "200",
+          "descricao": "Situação de emergência de saúde pública reconhecida pelo Poder público",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 156,
+          "cst": "200",
+          "descricao": "Retorno de remessa enviada para venda fora do estabelecimento",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "200007",
+      "ocorrencias": [
+        {
+          "cltr_id": 18,
+          "cst": "200",
+          "descricao": "Fornecimento dos dispositivos de acessibilidade próprios para pessoas com deficiência (Anexo XIII)",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 157,
+          "cst": "200",
+          "descricao": "Venda de bem ou serviço tributado pelo IS em operação anterior",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "200008",
+      "ocorrencias": [
+        {
+          "cltr_id": 19,
+          "cst": "200",
+          "descricao": "Fornecimento dos dispositivos de acessibilidade próprios para pessoas com deficiência adquiridos por órgãos da administração pública (Anexo V)",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 158,
+          "cst": "200",
+          "descricao": "Venda em embalagem não primária (não embalada para consumo imediato) de bebidas e fumo",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    },
+    {
+      "cltr_cd": "400001",
+      "ocorrencias": [
+        {
+          "cltr_id": 69,
+          "cst": "400",
+          "descricao": "Fornecimento de serviços de transporte público coletivo de passageiros rodoviário e metroviário",
+          "tributos": [
+            "CBS",
+            "IBSMun",
+            "IBSUF"
+          ]
+        },
+        {
+          "cltr_id": 161,
+          "cst": "400",
+          "descricao": "Fornecimento de bens com o fim específico de exportação",
+          "tributos": [
+            "IS"
+          ]
+        }
+      ]
+    }
+  ],
+  "case_a_arroz_10063021": {
+    "ncm": {
+      "ncm_cd": "10063021",
+      "ncm_descricao": "Polido ou brunido",
+      "inicio_vigencia": "2022-04-01",
+      "fim_vigencia": "9999-12-31"
+    },
+    "reference_date": "2026-06-01",
+    "total_ncm_aplicavel_matches": 8,
+    "distinct_cltr_candidates": 4,
+    "official_truth_table_evaluation": [
+      {
+        "cltr_id": 14,
+        "cltr_cd": "200003",
+        "cst": "200",
+        "cltr_descricao": "Vendas de produtos destinados à alimentação humana (Anexo I)",
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ],
+        "prefixos": [
+          "100630"
+        ],
+        "A_tem_ncm_aplicavel": true,
+        "E_tem_excecao_cobrindo_ncm": false,
+        "S_tem_vinculo_sem_excecao": true,
+        "aceito_pela_critica_oficial": true
+      },
+      {
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cst": "200",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ],
+        "prefixos": [
+          "10"
+        ],
+        "A_tem_ncm_aplicavel": true,
+        "E_tem_excecao_cobrindo_ncm": true,
+        "S_tem_vinculo_sem_excecao": false,
+        "aceito_pela_critica_oficial": false
+      },
+      {
+        "cltr_id": 49,
+        "cltr_cd": "200038",
+        "cst": "200",
+        "cltr_descricao": "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)",
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ],
+        "prefixos": [
+          "10"
+        ],
+        "A_tem_ncm_aplicavel": true,
+        "E_tem_excecao_cobrindo_ncm": false,
+        "S_tem_vinculo_sem_excecao": true,
+        "aceito_pela_critica_oficial": true
+      },
+      {
+        "cltr_id": 98,
+        "cltr_cd": "515001",
+        "cst": "515",
+        "cltr_descricao": "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)",
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ],
+        "prefixos": [
+          "10"
+        ],
+        "A_tem_ncm_aplicavel": true,
+        "E_tem_excecao_cobrindo_ncm": false,
+        "S_tem_vinculo_sem_excecao": true,
+        "aceito_pela_critica_oficial": true
+      }
+    ],
+    "matches": [
+      {
+        "ncma_id": 2,
+        "prefixo": "100630",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 1,
+        "anxo_numero": "I",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "1",
+        "anxo_texto_item": "Arroz das subposições 1006.20 e 1006.30 e do código 1006.40.00 da NCM/SH",
+        "cltr_id": 14,
+        "cltr_cd": "200003",
+        "cltr_descricao": "Vendas de produtos destinados à alimentação humana (Anexo I)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 9,
+        "tratamento": "Alíquota zero",
+        "perc_red_cbs": "100.0000",
+        "perc_red_ibsuf": "100.0000",
+        "perc_red_ibsmun": "100.0000",
+        "fdlg_id": 14,
+        "fdlg_texto_curto": "Art. 125",
+        "excecoes_vigentes": [],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 391,
+        "prefixo": "10",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 251,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "15",
+        "anxo_texto_item": "Cereais do capítulo 10 e sementes e frutos oleaginosos classificados no capítulo 12, ambos da NCM/SH, ressalvados os produtos relacionados no Anexo I",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 60,
+            "encm_ncm_cd": "100620",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 392,
+        "prefixo": "10",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 251,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "15",
+        "anxo_texto_item": "Cereais do capítulo 10 e sementes e frutos oleaginosos classificados no capítulo 12, ambos da NCM/SH, ressalvados os produtos relacionados no Anexo I",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 61,
+            "encm_ncm_cd": "100630",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": true
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 393,
+        "prefixo": "10",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 251,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "15",
+        "anxo_texto_item": "Cereais do capítulo 10 e sementes e frutos oleaginosos classificados no capítulo 12, ambos da NCM/SH, ressalvados os produtos relacionados no Anexo I",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 62,
+            "encm_ncm_cd": "10064000",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 488,
+        "prefixo": "10",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 270,
+        "anxo_numero": "IX",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "10",
+        "anxo_texto_item": "Semente genética, semente básica, semente nativa in natura, semente certificada de primeira geração (C1), semente certificada de segunda geração (C2), semente não certificada de primeira geração (S1), semente não certificada de segunda geração (S2) e sementes de cultivar local, tradicional ou crioula; em conformidade com as definições e demais requisitos da legislação específica",
+        "cltr_id": 49,
+        "cltr_cd": "200038",
+        "cltr_descricao": "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NBS ou NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 49,
+        "fdlg_texto_curto": "Art. 138",
+        "excecoes_vigentes": [],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 506,
+        "prefixo": "10",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 279,
+        "anxo_numero": "IX",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "19",
+        "anxo_texto_item": "Sementes e cereais, mesmo triturados, em grãos esmagados ou trabalhados de outro modo; todos destinados diretamente à fabricação de ração para animais ou diretamente à alimentação animal, exceto de animais domésticos",
+        "cltr_id": 49,
+        "cltr_cd": "200038",
+        "cltr_descricao": "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NBS ou NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 49,
+        "fdlg_texto_curto": "Art. 138",
+        "excecoes_vigentes": [],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 1311,
+        "prefixo": "10",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 270,
+        "anxo_numero": "IX",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "10",
+        "anxo_texto_item": "Semente genética, semente básica, semente nativa in natura, semente certificada de primeira geração (C1), semente certificada de segunda geração (C2), semente não certificada de primeira geração (S1), semente não certificada de segunda geração (S2) e sementes de cultivar local, tradicional ou crioula; em conformidade com as definições e demais requisitos da legislação específica",
+        "cltr_id": 98,
+        "cltr_cd": "515001",
+        "cltr_descricao": "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NBS ou NCM",
+        "sitr_id": 11,
+        "cst": "515",
+        "cst_descricao": "Diferimento com redução de alíquota",
+        "trtr_id": 21,
+        "tratamento": "Diferimento com redução de alíquota",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 98,
+        "fdlg_texto_curto": "Art. 138, § 2º",
+        "excecoes_vigentes": [],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 1329,
+        "prefixo": "10",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 279,
+        "anxo_numero": "IX",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "19",
+        "anxo_texto_item": "Sementes e cereais, mesmo triturados, em grãos esmagados ou trabalhados de outro modo; todos destinados diretamente à fabricação de ração para animais ou diretamente à alimentação animal, exceto de animais domésticos",
+        "cltr_id": 98,
+        "cltr_cd": "515001",
+        "cltr_descricao": "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NBS ou NCM",
+        "sitr_id": 11,
+        "cst": "515",
+        "cst_descricao": "Diferimento com redução de alíquota",
+        "trtr_id": 21,
+        "tratamento": "Diferimento com redução de alíquota",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 98,
+        "fdlg_texto_curto": "Art. 138, § 2º",
+        "excecoes_vigentes": [],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      }
+    ]
+  },
+  "case_b_horticola_07108000": {
+    "ncm": {
+      "ncm_cd": "07108000",
+      "ncm_descricao": "- Outros produtos hortícolas",
+      "inicio_vigencia": "2022-04-01",
+      "fim_vigencia": "9999-12-31"
+    },
+    "reference_date": "2026-06-01",
+    "total_ncm_aplicavel_matches": 19,
+    "distinct_cltr_candidates": 4,
+    "official_truth_table_evaluation": [
+      {
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cst": "200",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ],
+        "prefixos": [
+          "07",
+          "07108000"
+        ],
+        "A_tem_ncm_aplicavel": true,
+        "E_tem_excecao_cobrindo_ncm": true,
+        "S_tem_vinculo_sem_excecao": true,
+        "aceito_pela_critica_oficial": true
+      },
+      {
+        "cltr_id": 25,
+        "cltr_cd": "200014",
+        "cst": "200",
+        "cltr_descricao": "Fornecimento dos produtos hortícolas, frutas e ovos (Anexo XV)",
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ],
+        "prefixos": [
+          "0710"
+        ],
+        "A_tem_ncm_aplicavel": true,
+        "E_tem_excecao_cobrindo_ncm": false,
+        "S_tem_vinculo_sem_excecao": true,
+        "aceito_pela_critica_oficial": true
+      },
+      {
+        "cltr_id": 49,
+        "cltr_cd": "200038",
+        "cst": "200",
+        "cltr_descricao": "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)",
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ],
+        "prefixos": [
+          "07"
+        ],
+        "A_tem_ncm_aplicavel": true,
+        "E_tem_excecao_cobrindo_ncm": false,
+        "S_tem_vinculo_sem_excecao": true,
+        "aceito_pela_critica_oficial": true
+      },
+      {
+        "cltr_id": 98,
+        "cltr_cd": "515001",
+        "cst": "515",
+        "cltr_descricao": "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)",
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ],
+        "prefixos": [
+          "07"
+        ],
+        "A_tem_ncm_aplicavel": true,
+        "E_tem_excecao_cobrindo_ncm": false,
+        "S_tem_vinculo_sem_excecao": true,
+        "aceito_pela_critica_oficial": true
+      }
+    ],
+    "matches": [
+      {
+        "ncma_id": 378,
+        "prefixo": "07108000",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 984,
+        "prefixo": "0710",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 725,
+        "anxo_numero": "XV",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "2",
+        "anxo_texto_item": "Produtos hortícolas das posições 07.01, 07.02.00.00, 07.03, 07.04, 07.05, 07.06, 0707.00.00, 07.08, 07.09 e 07.10, exceto os cogumelos e trufas classificados na subposição 0709.5 e no código 0710.80.00 da NCM/SH",
+        "cltr_id": 25,
+        "cltr_cd": "200014",
+        "cltr_descricao": "Fornecimento dos produtos hortícolas, frutas e ovos (Anexo XV)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 9,
+        "tratamento": "Alíquota zero",
+        "perc_red_cbs": "100.0000",
+        "perc_red_ibsuf": "100.0000",
+        "perc_red_ibsmun": "100.0000",
+        "fdlg_id": 25,
+        "fdlg_texto_curto": "Art. 148",
+        "excecoes_vigentes": [],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 362,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 33,
+            "encm_ncm_cd": "0711",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          },
+          {
+            "encm_id": 71,
+            "encm_ncm_cd": "07141000",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          },
+          {
+            "encm_id": 72,
+            "encm_ncm_cd": "07142000",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          },
+          {
+            "encm_id": 73,
+            "encm_ncm_cd": "07143000",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          },
+          {
+            "encm_id": 74,
+            "encm_ncm_cd": "07144000",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          },
+          {
+            "encm_id": 75,
+            "encm_ncm_cd": "07145000",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          },
+          {
+            "encm_id": 76,
+            "encm_ncm_cd": "07149000",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 363,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 34,
+            "encm_ncm_cd": "07133319",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 364,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 35,
+            "encm_ncm_cd": "07133329",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 365,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 36,
+            "encm_ncm_cd": "07133399",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 366,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 37,
+            "encm_ncm_cd": "07133590",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 367,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 38,
+            "encm_ncm_cd": "0701",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 368,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 39,
+            "encm_ncm_cd": "07020000",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 369,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 40,
+            "encm_ncm_cd": "0703",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 370,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 41,
+            "encm_ncm_cd": "0704",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 371,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 42,
+            "encm_ncm_cd": "0705",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 372,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 43,
+            "encm_ncm_cd": "0706",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 373,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 44,
+            "encm_ncm_cd": "07070000",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 374,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 45,
+            "encm_ncm_cd": "0708",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 375,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 46,
+            "encm_ncm_cd": "0709",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": false
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 376,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 250,
+        "anxo_numero": "VII",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "14",
+        "anxo_texto_item": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+        "cltr_id": 45,
+        "cltr_cd": "200034",
+        "cltr_descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 45,
+        "fdlg_texto_curto": "Art. 135",
+        "excecoes_vigentes": [
+          {
+            "encm_id": 47,
+            "encm_ncm_cd": "0710",
+            "inicio": "2026-01-01",
+            "fim": null,
+            "cobre_ncm": true
+          }
+        ],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 487,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 270,
+        "anxo_numero": "IX",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "10",
+        "anxo_texto_item": "Semente genética, semente básica, semente nativa in natura, semente certificada de primeira geração (C1), semente certificada de segunda geração (C2), semente não certificada de primeira geração (S1), semente não certificada de segunda geração (S2) e sementes de cultivar local, tradicional ou crioula; em conformidade com as definições e demais requisitos da legislação específica",
+        "cltr_id": 49,
+        "cltr_cd": "200038",
+        "cltr_descricao": "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NBS ou NCM",
+        "sitr_id": 4,
+        "cst": "200",
+        "cst_descricao": "Alíquota reduzida",
+        "trtr_id": 13,
+        "tratamento": "Alíquota reduzida em 60%",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 49,
+        "fdlg_texto_curto": "Art. 138",
+        "excecoes_vigentes": [],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      },
+      {
+        "ncma_id": 1310,
+        "prefixo": "07",
+        "ncma_inicio_vigencia": "2026-01-01",
+        "ncma_fim_vigencia": null,
+        "anxo_id": 270,
+        "anxo_numero": "IX",
+        "anxo_descricao": "descrição",
+        "anxo_numero_item": "10",
+        "anxo_texto_item": "Semente genética, semente básica, semente nativa in natura, semente certificada de primeira geração (C1), semente certificada de segunda geração (C2), semente não certificada de primeira geração (S1), semente não certificada de segunda geração (S2) e sementes de cultivar local, tradicional ou crioula; em conformidade com as definições e demais requisitos da legislação específica",
+        "cltr_id": 98,
+        "cltr_cd": "515001",
+        "cltr_descricao": "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)",
+        "cltr_tipo_aliquota": "Padrão",
+        "cltr_nomenclatura": "NBS ou NCM",
+        "sitr_id": 11,
+        "cst": "515",
+        "cst_descricao": "Diferimento com redução de alíquota",
+        "trtr_id": 21,
+        "tratamento": "Diferimento com redução de alíquota",
+        "perc_red_cbs": "60.0000",
+        "perc_red_ibsuf": "60.0000",
+        "perc_red_ibsmun": "60.0000",
+        "fdlg_id": 98,
+        "fdlg_texto_curto": "Art. 138, § 2º",
+        "excecoes_vigentes": [],
+        "tributos": [
+          "CBS",
+          "IBSMun",
+          "IBSUF"
+        ]
+      }
+    ]
+  },
+  "case_c_multiple_classifications": [
+    {
+      "ncm_cd": "15131900",
+      "ncm_descricao": "-- Outros",
+      "qtd_cltr_distintas": 5,
+      "candidatos": [
+        {
+          "cst": "200",
+          "cltr_cd": "200011",
+          "cltr_id": 22,
+          "prefixo": "15131900",
+          "descricao": "Fornecimento das composições para nutrição enteral e parenteral quando adquiridas por órgãos da administração pública (Anexo VI)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200033",
+          "cltr_id": 44,
+          "prefixo": "15131900",
+          "descricao": "Fornecimento das composições para nutrição enteral e parenteral (Anexo VI)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200034",
+          "cltr_id": 45,
+          "prefixo": "1513",
+          "descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200038",
+          "cltr_id": 49,
+          "prefixo": "15",
+          "descricao": "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)"
+        },
+        {
+          "cst": "515",
+          "cltr_cd": "515001",
+          "cltr_id": 98,
+          "prefixo": "15",
+          "descricao": "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)"
+        }
+      ]
+    },
+    {
+      "ncm_cd": "15132911",
+      "ncm_descricao": "De coco <i>mbocaya</i> (<i>Acrocomia</i><i> </i><i>totai</i>)",
+      "qtd_cltr_distintas": 5,
+      "candidatos": [
+        {
+          "cst": "200",
+          "cltr_cd": "200011",
+          "cltr_id": 22,
+          "prefixo": "15132911",
+          "descricao": "Fornecimento das composições para nutrição enteral e parenteral quando adquiridas por órgãos da administração pública (Anexo VI)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200033",
+          "cltr_id": 44,
+          "prefixo": "15132911",
+          "descricao": "Fornecimento das composições para nutrição enteral e parenteral (Anexo VI)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200034",
+          "cltr_id": 45,
+          "prefixo": "1513",
+          "descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200038",
+          "cltr_id": 49,
+          "prefixo": "15",
+          "descricao": "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)"
+        },
+        {
+          "cst": "515",
+          "cltr_cd": "515001",
+          "cltr_id": 98,
+          "prefixo": "15",
+          "descricao": "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)"
+        }
+      ]
+    },
+    {
+      "ncm_cd": "25010090",
+      "ncm_descricao": "Outros",
+      "qtd_cltr_distintas": 5,
+      "candidatos": [
+        {
+          "cst": "200",
+          "cltr_cd": "200003",
+          "cltr_id": 14,
+          "prefixo": "25010090",
+          "descricao": "Vendas de produtos destinados à alimentação humana (Anexo I)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200011",
+          "cltr_id": 22,
+          "prefixo": "25010090",
+          "descricao": "Fornecimento das composições para nutrição enteral e parenteral quando adquiridas por órgãos da administração pública (Anexo VI)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200033",
+          "cltr_id": 44,
+          "prefixo": "25010090",
+          "descricao": "Fornecimento das composições para nutrição enteral e parenteral (Anexo VI)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200038",
+          "cltr_id": 49,
+          "prefixo": "25",
+          "descricao": "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200038",
+          "cltr_id": 49,
+          "prefixo": "250100",
+          "descricao": "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)"
+        },
+        {
+          "cst": "515",
+          "cltr_cd": "515001",
+          "cltr_id": 98,
+          "prefixo": "25",
+          "descricao": "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)"
+        },
+        {
+          "cst": "515",
+          "cltr_cd": "515001",
+          "cltr_id": 98,
+          "prefixo": "250100",
+          "descricao": "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)"
+        }
+      ]
+    },
+    {
+      "ncm_cd": "07011000",
+      "ncm_descricao": "- Batata-semente",
+      "qtd_cltr_distintas": 4,
+      "candidatos": [
+        {
+          "cst": "200",
+          "cltr_cd": "200014",
+          "cltr_id": 25,
+          "prefixo": "0701",
+          "descricao": "Fornecimento dos produtos hortícolas, frutas e ovos (Anexo XV)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200034",
+          "cltr_id": 45,
+          "prefixo": "07",
+          "descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200038",
+          "cltr_id": 49,
+          "prefixo": "07",
+          "descricao": "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)"
+        },
+        {
+          "cst": "515",
+          "cltr_cd": "515001",
+          "cltr_id": 98,
+          "prefixo": "07",
+          "descricao": "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)"
+        }
+      ]
+    },
+    {
+      "ncm_cd": "07019000",
+      "ncm_descricao": "- Outras",
+      "qtd_cltr_distintas": 4,
+      "candidatos": [
+        {
+          "cst": "200",
+          "cltr_cd": "200014",
+          "cltr_id": 25,
+          "prefixo": "0701",
+          "descricao": "Fornecimento dos produtos hortícolas, frutas e ovos (Anexo XV)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200034",
+          "cltr_id": 45,
+          "prefixo": "07",
+          "descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200038",
+          "cltr_id": 49,
+          "prefixo": "07",
+          "descricao": "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)"
+        },
+        {
+          "cst": "515",
+          "cltr_cd": "515001",
+          "cltr_id": 98,
+          "prefixo": "07",
+          "descricao": "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)"
+        }
+      ]
+    },
+    {
+      "ncm_cd": "07020000",
+      "ncm_descricao": "Tomates, frescos ou refrigerados.",
+      "qtd_cltr_distintas": 4,
+      "candidatos": [
+        {
+          "cst": "200",
+          "cltr_cd": "200014",
+          "cltr_id": 25,
+          "prefixo": "07020000",
+          "descricao": "Fornecimento dos produtos hortícolas, frutas e ovos (Anexo XV)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200034",
+          "cltr_id": 45,
+          "prefixo": "07",
+          "descricao": "Fornecimento dos alimentos destinados ao consumo humano (Anexo VII)"
+        },
+        {
+          "cst": "200",
+          "cltr_cd": "200038",
+          "cltr_id": 49,
+          "prefixo": "07",
+          "descricao": "Fornecimento dos insumos agropecuários e aquícolas (Anexo IX)"
+        },
+        {
+          "cst": "515",
+          "cltr_cd": "515001",
+          "cltr_id": 98,
+          "prefixo": "07",
+          "descricao": "Operações, sujeitas a diferimento, com insumos agropecuários e aquícolas (Anexo IX)"
+        }
+      ]
+    }
+  ]
+}

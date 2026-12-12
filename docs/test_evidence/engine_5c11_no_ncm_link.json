@@ -1,0 +1,2914 @@
+{
+  "etapa": "5C.1.1",
+  "generated_at": "2026-12-05T15:53:40.119328+00:00",
+  "release": {
+    "source_repo": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular",
+    "source_tag": "1.7.3",
+    "source_commit_sha": "354241487cc78173aa4836084b4a29c4da29d353",
+    "sqlite_sha256": "2106EFF0E4FBAAC61BEE183A1F3A00914FE07BAACC2D361F091F8C794439CD52",
+    "flyway_max_version": "V0074"
+  },
+  "inventario_156_sem_ncm_aplicavel": {
+    "total_sem_ncm_aplicavel": 156,
+    "vigentes_2026_06_01": 153,
+    "exclusivas_nbs_vigentes_2026": 24,
+    "nao_exclusivas_nbs_vigentes_2026": 129,
+    "com_cltr_anexo_preenchido": 37,
+    "com_tomador_especifico_fk": 0,
+    "com_trtr_id_43_ficticio": [
+      "221001"
+    ]
+  },
+  "casos_complementares_5c11": {
+    "5C11-01_ncm_01012100": {
+      "ncm": "01012100",
+      "VALIDACAO_TECNICA_RECEITA": "NAO_EXECUTADA",
+      "RESULTADO_ENQUADRAMENTO": "PENDENTE",
+      "qtd_CANDIDATOS_COM_RESTRICAO_NCM": 0,
+      "qtd_CLASSIFICACOES_SEM_VINCULO_NCM_APLICAVEL": 129,
+      "justificativa_tecnica": "Não foram localizadas correspondências específicas em NCM_APLICAVEL para o NCM 01012100. Isso não implica inexistência de tratamento tributário: foram preservadas 129 classificações vigentes sem vínculo específico de NCM em CLASSIFICACOES_SEM_VINCULO_NCM_APLICAVEL (caráter informativo; nenhuma atribuída automaticamente).",
+      "pendencias": [
+        "Tipo de documento fiscal (TIPO_DFE) não informado: NF-e (55) e NFC-e (65) não são presumidos; compatibilidade de DF-e não validada.",
+        "Sem correspondência específica na tabela NCM_APLICAVEL para NCM 01012100 (não significa inexistência de tratamento tributário): existem 129 classificações vigentes sem vínculo específico em NCM_APLICAVEL listadas em CLASSIFICACOES_SEM_VINCULO_NCM_APLICAVEL (incluindo 000001, não atribuído automaticamente).",
+        "Análise preliminar da Etapa 5C.1/5C.1.1: nenhum candidato (com ou sem vínculo NCM) é promovido automaticamente a enquadramento definitivo."
+      ]
+    },
+    "5C11-02_ncm_85171300": {
+      "ncm": "85171300",
+      "VALIDACAO_TECNICA_RECEITA": "ACEITA",
+      "RESULTADO_ENQUADRAMENTO": "PENDENTE",
+      "cltr_ids_CANDIDATOS_COM_RESTRICAO_NCM": [
+        19,
+        42
+      ],
+      "qtd_CLASSIFICACOES_SEM_VINCULO_NCM_APLICAVEL": 129,
+      "justificativa_tecnica": "Localizados 2 candidato(s) com restrição específica em NCM_APLICAVEL para NCM 85171300 (2 aceito(s) pela crítica técnica A/E/S), além de 129 classificações vigentes sem vínculo específico de NCM em coleção informativa separada. Resultado preliminar mantido como PENDENTE para preservação de todas as hipóteses."
+    }
+  },
+  "CLASSIFICACOES_SEM_VINCULO_NCM_APLICAVEL_COMPLETA_2026": [
+    {
+      "cltr_id": 1,
+      "cltr_cd": "000001",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Situações tributadas integralmente pelo IBS e CBS.",
+      "fundamentacao_legal": "LC 214/2025",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Tributação integral",
+        "dfes_compativeis=BP-e (63), BP-e TA (83), CT-e (57), CT-e OS (67), DIR (95), Duimp (96), NF-e (55), NF3-e (66), NFAg (75), NFC-e (65), NFCom (62), NFGas (76), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 3,
+      "cltr_cd": "000003",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regime automotivo - projetos incentivados (art. 311)",
+      "fundamentacao_legal": "Art. 311",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Tributação integral",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 4,
+      "cltr_cd": "000004",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regime automotivo - projetos incentivados (art. 312)",
+      "fundamentacao_legal": "Art. 312",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Tributação integral",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 12,
+      "cltr_cd": "200001",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Serviços de transporte de bens até as zonas de processamento de exportação e bens exportados a partir das zonas de processamento de exportação",
+      "fundamentacao_legal": "Art. 103",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota zero",
+        "dfes_compativeis=CT-e (57), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 13,
+      "cltr_cd": "200002",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento ou importação para produtor rural não contribuinte ou TAC",
+      "fundamentacao_legal": "Art. 110",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=81971",
+        "tratamento=Alíquota zero",
+        "dfes_compativeis=Duimp (96), NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 17,
+      "cltr_cd": "200006",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Situação de emergência de saúde pública reconhecida pelo Poder público",
+      "fundamentacao_legal": "Art. 144, § 3º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=12",
+        "tratamento=Alíquota zero",
+        "dfes_compativeis=Duimp (96), NF-e (55), NFC-e (65), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 20,
+      "cltr_cd": "200009",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento dos medicamentos registrados na Anvisa",
+      "fundamentacao_legal": "Art. 146",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=",
+        "tratamento=Alíquota zero",
+        "dfes_compativeis=DIR (95), Duimp (96), NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 21,
+      "cltr_cd": "200010",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento dos medicamentos registrados na Anvisa, adquiridos por órgãos da administração pública",
+      "fundamentacao_legal": "Art. 146, § 1º, I e II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Alíquota zero",
+        "dfes_compativeis=Duimp (96), NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 23,
+      "cltr_cd": "200012",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Situação de emergência de saúde pública reconhecida pelo Poder público",
+      "fundamentacao_legal": "Art. 146, § 4º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=12",
+        "tratamento=Alíquota zero",
+        "dfes_compativeis=Duimp (96), NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 24,
+      "cltr_cd": "200013",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de tampões higiênicos, absorventes higiênicos internos ou externos",
+      "fundamentacao_legal": "Art. 147",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Alíquota zero",
+        "dfes_compativeis=Duimp (96), NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 26,
+      "cltr_cd": "200015",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Venda de automóveis de passageiros de fabricação nacional adquiridos por motoristas profissionais ou pessoas com deficiência",
+      "fundamentacao_legal": "Art. 149",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Alíquota zero",
+        "dfes_compativeis=NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 31,
+      "cltr_cd": "200020",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operação praticada por sociedades cooperativas optantes por regime específico do IBS e CBS",
+      "fundamentacao_legal": "Art. 271",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota zero",
+        "dfes_compativeis=CT-e (57), NF-e (55), NF3-e (66), NFC-e (65), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 33,
+      "cltr_cd": "200022",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operação originada fora da ZFM que destine bem material industrializado a contribuinte estabelecido na ZFM",
+      "fundamentacao_legal": "Art. 445",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Operação originada fora da ZFM - 200022",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 34,
+      "cltr_cd": "200023",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operação realizada por indústria incentivada que destine bem material intermediário para outra indústria incentivada na ZFM",
+      "fundamentacao_legal": "Art. 448",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Alíquota zero",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 35,
+      "cltr_cd": "200024",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operação originada fora das Áreas de Livre Comércio destinadas a contribuinte estabelecido nas Áreas de Livre Comércio",
+      "fundamentacao_legal": "Art. 463",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Operação originada fora das Áreas de Livre Comércio - 200024",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 36,
+      "cltr_cd": "200025",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento dos serviços de educação relacionados ao Programa Universidade para Todos (Prouni)",
+      "fundamentacao_legal": "Art. 308",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "anexo_referenciado=93081",
+        "tratamento=Alíquota zero apenas CBS e reduzida em 60% para IBS",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 37,
+      "cltr_cd": "200026",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Locação de imóveis localizados nas zonas reabilitadas",
+      "fundamentacao_legal": "Art. 158, parágrafo único",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "anexo_referenciado=91581",
+        "tratamento=Alíquota Reduzida em 80%",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 38,
+      "cltr_cd": "200027",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operações de locação, cessão onerosa e arrendamento de bens imóveis",
+      "fundamentacao_legal": "Art. 261, parágrafo único",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "anexo_referenciado=92611",
+        "tratamento=Alíquota reduzida em 70%",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 43,
+      "cltr_cd": "200032",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento dos medicamentos registrados na Anvisa ou produzidos por farmácias de manipulação, ressalvados os medicamentos sujeitos à alíquota zero",
+      "fundamentacao_legal": "Art. 133",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Alíquota reduzida em 60%",
+        "dfes_compativeis=DIR (95), Duimp (96), NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 47,
+      "cltr_cd": "200036",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de produtos agropecuários, aquícolas, pesqueiros, florestais e extrativistas vegetais in natura",
+      "fundamentacao_legal": "Art. 137",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Alíquota reduzida em 60%",
+        "dfes_compativeis=Duimp (96), NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 48,
+      "cltr_cd": "200037",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de serviços ambientais de conservação ou recuperação da vegetação nativa",
+      "fundamentacao_legal": "Art. 137, § 3º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota reduzida em 60%",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 51,
+      "cltr_cd": "200040",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de serviços de comunicação institucional à administração pública",
+      "fundamentacao_legal": "Art. 140",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota reduzida em 60%",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 52,
+      "cltr_cd": "200041",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de serviço de educação desportiva (art. 141. I)",
+      "fundamentacao_legal": "Art. 141, I",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota reduzida em 60%",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 53,
+      "cltr_cd": "200042",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de serviço de gestão e exploração do desporto (art. 141. II)",
+      "fundamentacao_legal": "Art. 141, II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota reduzida em 60%",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 56,
+      "cltr_cd": "200045",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operações relacionadas a projetos de reabilitação urbana de zonas históricas e de áreas críticas de recuperação e reconversão urbanística",
+      "fundamentacao_legal": "Art. 158",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "anexo_referenciado=",
+        "tratamento=Alíquota reduzida em 60%",
+        "dfes_compativeis=NF-e ABI (77), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 57,
+      "cltr_cd": "200046",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operações com bens imóveis",
+      "fundamentacao_legal": "Art. 261",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota reduzida em 50%",
+        "dfes_compativeis=NF-e ABI (77), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 58,
+      "cltr_cd": "200047",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Bares e Restaurantes",
+      "fundamentacao_legal": "Art. 275",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Alíquota reduzida em 40%",
+        "dfes_compativeis=NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 59,
+      "cltr_cd": "200048",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Hotelaria, Parques de Diversão e Parques Temáticos",
+      "fundamentacao_legal": "Art. 281",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "anexo_referenciado=92811",
+        "tratamento=Alíquota reduzida em 40%",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 60,
+      "cltr_cd": "200049",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Transporte coletivo de passageiros rodoviário, ferroviário e hidroviário",
+      "fundamentacao_legal": "Art. 286",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota reduzida em 40%",
+        "dfes_compativeis=BP-e (63)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 61,
+      "cltr_cd": "200050",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Serviços de transporte aéreo regional coletivo de passageiros ou de carga",
+      "fundamentacao_legal": "Art. 287",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota reduzida em 40%",
+        "dfes_compativeis=BP-e TA (83), CT-e (57), CT-e OS (67)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 62,
+      "cltr_cd": "200051",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Agências de Turismo",
+      "fundamentacao_legal": "Art. 289, II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota reduzida em 40%",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 63,
+      "cltr_cd": "200052",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Prestação de serviços de profissões intelectuais",
+      "fundamentacao_legal": "Art. 127, I a XVIII",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "anexo_referenciado=91271",
+        "tratamento=Alíquota reduzida em 30%",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 67,
+      "cltr_cd": "221001",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Locação, cessão onerosa ou arrendamento de bem imóvel com alíquota sobre a receita bruta",
+      "fundamentacao_legal": "Art. 487, § 2º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "anexo_referenciado=94871",
+        "tratamento=Alíquota fixa fictícia",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025.",
+        "REGISTRO FICTÍCIO (TRTR_ID=43): uso exclusivo de simulação; excluído de resultado tributário real."
+      ]
+    },
+    {
+      "cltr_id": 69,
+      "cltr_cd": "400001",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de serviços de transporte público coletivo de passageiros rodoviário e metroviário",
+      "fundamentacao_legal": "Art. 157",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Isenção",
+        "dfes_compativeis=BP-e (63), BP-e TM (93), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 70,
+      "cltr_cd": "410001",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de bonificações quando constem no documento fiscal e que não dependam de evento posterior",
+      "fundamentacao_legal": "Art. 5º, § 1º, I",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=BP-e (63), BP-e TA (83), CT-e (57), CT-e OS (67), Duimp (96), NF-e (55), NF-e ABI (77), NF3-e (66), NFAg (75), NFC-e (65), NFCom (62), NFGas (76), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 71,
+      "cltr_cd": "410002",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Transferências entre estabelecimentos pertencentes ao mesmo contribuinte",
+      "fundamentacao_legal": "Art. 6º, II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 72,
+      "cltr_cd": "410003",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Doações e amostras grátis sem contraprestação em benefício do doador",
+      "fundamentacao_legal": "Art. 6º, VIII",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=BP-e (63), BP-e TA (83), CT-e (57), CT-e OS (67), DERE (94), DIR (95), Duimp (96), NF-e (55), NF-e ABI (77), NF3-e (66), NFAg (75), NFC-e (65), NFCom (62), NFGas (76), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 73,
+      "cltr_cd": "410004",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Exportações de bens e serviços",
+      "fundamentacao_legal": "Art. 8º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=BP-e (63), BP-e TA (83), CT-e (57), CT-e OS (67), NF-e (55), NF3-e (66), NFCom (62), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 74,
+      "cltr_cd": "410005",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimentos realizados pela União, pelos Estados, pelo Distrito Federal e pelos Municípios",
+      "fundamentacao_legal": "Art. 9º, I e § 1º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55), NFAg (75), NFC-e (65), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 75,
+      "cltr_cd": "410006",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimentos realizados por entidades religiosas e templos de qualquer culto",
+      "fundamentacao_legal": "Art. 9º, II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55), NFC-e (65), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 76,
+      "cltr_cd": "410007",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimentos realizados por partidos políticos, entidades sindicais e instituições de educação e de assistência social",
+      "fundamentacao_legal": "Art. 9º, III",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55), NFC-e (65), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 77,
+      "cltr_cd": "410008",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimentos de livros, jornais, periódicos e do papel destinado a sua impressão",
+      "fundamentacao_legal": "Art. 9º, IV",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=DIR (95), Duimp (96), NF-e (55), NFC-e (65), NFCom (62), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 78,
+      "cltr_cd": "410009",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimentos de fonogramas e videofonogramas musicais produzidos no Brasil",
+      "fundamentacao_legal": "Art. 9º, V",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=DIR (95), Duimp (96), NF-e (55), NFC-e (65), NFCom (62), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 79,
+      "cltr_cd": "410010",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimentos de serviço de comunicação nas modalidades de radiodifusão sonora e de sons e imagens de recepção livre e gratuita",
+      "fundamentacao_legal": "Art. 9º, VI",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=DERE (94), NFCom (62), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 80,
+      "cltr_cd": "410011",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimentos de ouro, quando definido em lei como ativo financeiro ou instrumento cambial",
+      "fundamentacao_legal": "Art. 9º, VII",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Imunidade e não incidência"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 81,
+      "cltr_cd": "410012",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de condomínio edilício não optante pelo regime regular",
+      "fundamentacao_legal": "Art. 26, § 2º, II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55), NFC-e (65), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 82,
+      "cltr_cd": "410013",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Exportações de combustíveis",
+      "fundamentacao_legal": "Art. 98",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 83,
+      "cltr_cd": "410014",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de produtor rural não contribuinte",
+      "fundamentacao_legal": "Art. 164",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55), NFC-e (65), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 84,
+      "cltr_cd": "410015",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento por transportador autônomo não contribuinte",
+      "fundamentacao_legal": "Art. 169",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=CT-e (57), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 85,
+      "cltr_cd": "410016",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento ou aquisição de resíduos sólidos",
+      "fundamentacao_legal": "Art. 170",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 86,
+      "cltr_cd": "410017",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Aquisição de bem móvel com crédito presumido sob condição de revenda realizada",
+      "fundamentacao_legal": "Art. 171",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 87,
+      "cltr_cd": "410018",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operações relacionadas aos fundos garantidores e executores de políticas públicas",
+      "fundamentacao_legal": "Art. 213",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=DERE (94), NF-e ABI (77)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 88,
+      "cltr_cd": "410019",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Exclusão da gorjeta na base de cálculo no fornecimento de alimentação",
+      "fundamentacao_legal": "Art. 274, I",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Tributação com exclusão de base de cálculo em caso de não incidência",
+        "dfes_compativeis=NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 89,
+      "cltr_cd": "410020",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Exclusão do valor de intermediação na base de cálculo no fornecimento de alimentação",
+      "fundamentacao_legal": "Art. 274, II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Tributação com exclusão de base de cálculo em caso de não incidência",
+        "dfes_compativeis=NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 90,
+      "cltr_cd": "410021",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Contribuição de que trata o art. 149-A da Constituição Federal",
+      "fundamentacao_legal": "Art. 12 § 2º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Tributação com exclusão de base de cálculo em caso de não incidência",
+        "dfes_compativeis=NF3-e (66)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 91,
+      "cltr_cd": "410022",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Consolidação da propriedade do bem pelo credor",
+      "fundamentacao_legal": "Art. 200, I",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55), NF-e ABI (77)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 92,
+      "cltr_cd": "410023",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Alienação de bens móveis ou imóveis que tenham sido objeto de garantia em que o prestador da garantia não seja contribuinte",
+      "fundamentacao_legal": "Art. 200, II, a",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55), NF-e ABI (77)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 93,
+      "cltr_cd": "410024",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Consolidação da propriedade do bem pelo grupo de consórcio",
+      "fundamentacao_legal": "Art. 204, I",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55), NF-e ABI (77)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 94,
+      "cltr_cd": "410025",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Alienação de bem que tenha sido objeto de garantia em que o prestador da garantia não seja contribuinte",
+      "fundamentacao_legal": "Art. 204, II, a",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55), NF-e ABI (77)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 95,
+      "cltr_cd": "410026",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Doação e amostras grátis com anulação de crédito",
+      "fundamentacao_legal": "Art. 6º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=BP-e (63), BP-e TA (83), CT-e (57), CT-e OS (67), DERE (94), NF-e (55), NF-e ABI (77), NF3-e (66), NFAg (75), NFC-e (65), NFCom (62), NFGas (76), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 96,
+      "cltr_cd": "410999",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operações não onerosas sem previsão de tributação, não especificadas anteriormente",
+      "fundamentacao_legal": "Art. 4º, § 1º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=BP-e (63), BP-e TA (83), BP-e TM (93), CT-e (57), CT-e OS (67), DIR (95), Duimp (96), NF-e (55), NF-e ABI (77), NF3-e (66), NFAg (75), NFC-e (65), NFCom (62), NFGas (76), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 97,
+      "cltr_cd": "510001",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operações, sujeitas a diferimento, com energia elétrica, relativas à importação, geração, comercialização, distribuição e transmissão",
+      "fundamentacao_legal": "Art. 28, § 1º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=90281",
+        "tratamento=Diferimento",
+        "dfes_compativeis=Duimp (96), NF-e (55), NF3-e (66)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 99,
+      "cltr_cd": "550001",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Exportações de bens materiais",
+      "fundamentacao_legal": "Art. 82",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 100,
+      "cltr_cd": "550002",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regime de Trânsito",
+      "fundamentacao_legal": "Art. 84",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 101,
+      "cltr_cd": "550003",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regimes de Depósito (art. 85)",
+      "fundamentacao_legal": "Art. 85",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 102,
+      "cltr_cd": "550004",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regimes de Depósito (art. 87)",
+      "fundamentacao_legal": "Art. 87",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 103,
+      "cltr_cd": "550005",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regimes de Depósito (art. 87, Parágrafo único)",
+      "fundamentacao_legal": "Art. 87, parágrafo único",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 104,
+      "cltr_cd": "550006",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regimes de Permanência Temporária com suspensão total",
+      "fundamentacao_legal": "Art. 88",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 105,
+      "cltr_cd": "550007",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regimes de Aperfeiçoamento (Recof)",
+      "fundamentacao_legal": "Art. 90",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 106,
+      "cltr_cd": "550008",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Importação de bens para o Regime de Repetro-Temporário",
+      "fundamentacao_legal": "Art. 93, I",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=81641",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 107,
+      "cltr_cd": "550009",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "GNL-Temporário",
+      "fundamentacao_legal": "Art. 93, II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=81642",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 108,
+      "cltr_cd": "550010",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Repetro-Permanente",
+      "fundamentacao_legal": "Art. 93, III",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=81643",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 109,
+      "cltr_cd": "550011",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Repetro-Industrialização",
+      "fundamentacao_legal": "Art. 93, IV e Art. 93, § 4º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=81643",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 110,
+      "cltr_cd": "550012",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Repetro-Nacional",
+      "fundamentacao_legal": "Art. 93, V",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=81643",
+        "tratamento=Suspensão",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 111,
+      "cltr_cd": "550013",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Repetro-Entreposto",
+      "fundamentacao_legal": "Art. 93, VI",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=81644",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 112,
+      "cltr_cd": "550014",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Zona de Processamento de Exportação",
+      "fundamentacao_legal": "Arts. 99 e 100",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 113,
+      "cltr_cd": "550015",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regime Tributário para Incentivo à Modernização e à Ampliação da Estrutura Portuária",
+      "fundamentacao_legal": "Art. 105",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=81861",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 114,
+      "cltr_cd": "550016",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura",
+      "fundamentacao_legal": "Art. 106",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 115,
+      "cltr_cd": "550017",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regime Tributário para Incentivo à Atividade Naval - Renaval (Art. 107, I)",
+      "fundamentacao_legal": "Art. 107",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 116,
+      "cltr_cd": "550018",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Desoneração da aquisição de bens de capital",
+      "fundamentacao_legal": "Art. 109",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=81961",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 117,
+      "cltr_cd": "550019",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Importação de bem material por indústria incentivada para utilização na ZFM",
+      "fundamentacao_legal": "Art. 443",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 118,
+      "cltr_cd": "550020",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Áreas de livre comércio",
+      "fundamentacao_legal": "Art. 461",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 119,
+      "cltr_cd": "550021",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Industrialização destinada a exportações",
+      "fundamentacao_legal": "Art. 82, § 11",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 120,
+      "cltr_cd": "620001",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Tributação monofásica sobre combustíveis",
+      "fundamentacao_legal": "Art. 172",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=91721",
+        "tratamento=Tributação monofásica sobre combustíveis",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 121,
+      "cltr_cd": "620002",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Tributação monofásica com responsabilidade pela retenção sobre combustíveis",
+      "fundamentacao_legal": "Art. 178",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=91722",
+        "tratamento=Tributação monofásica com responsabilidade pela retenção sobre combustíveis",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 122,
+      "cltr_cd": "620003",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Tributação monofásica com responsabilidade de retenção de tributos por terceiros",
+      "fundamentacao_legal": "Art. 178",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=91723",
+        "tratamento=Tributação monofásica com tributos retidos por responsabilidade sobre combustíveis",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 123,
+      "cltr_cd": "620004",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Tributação monofásica sobre mistura de EAC com gasolina A em percentual superior ao obrigatório",
+      "fundamentacao_legal": "Art. 179, II, a",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=91724",
+        "tratamento=Tributação monofásica sobre mistura de EAC com gasolina A em percentual superior ao obrigatório",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 124,
+      "cltr_cd": "620005",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Tributação monofásica sobre mistura de EAC com gasolina A em percentual inferior ao obrigatório",
+      "fundamentacao_legal": "Art. 179, II, b",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=91725",
+        "tratamento=Tributação monofásica sobre mistura de EAC com gasolina A em percentual inferior ao obrigatório",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 125,
+      "cltr_cd": "620006",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Tributação monofásica sobre combustíveis cobrada anteriormente",
+      "fundamentacao_legal": "Art. 180",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "anexo_referenciado=91726",
+        "tratamento=Tributação monofásica sobre combustíveis cobrada anteriormente",
+        "dfes_compativeis=NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 126,
+      "cltr_cd": "800001",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fusão, cisão ou incorporação",
+      "fundamentacao_legal": "Art. 55",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Transferência de crédito",
+        "dfes_compativeis=NF-e (55), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 127,
+      "cltr_cd": "800002",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Transferência de crédito do associado, inclusive as cooperativas singulares",
+      "fundamentacao_legal": "Art. 272",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Transferência de crédito",
+        "dfes_compativeis=NF-e (55), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 128,
+      "cltr_cd": "810001",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Crédito presumido de IBS sobre o valor apurado nos fornecimentos a partir da ZFM",
+      "fundamentacao_legal": "Art. 450",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=Não possui",
+        "tratamento=Ajuste de IBS na ZFM",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 129,
+      "cltr_cd": "811001",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Anulação de Crédito por Saídas Imunes/Isentas",
+      "fundamentacao_legal": "Art. 51",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Ajustes",
+        "dfes_compativeis=NF-e (55), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 130,
+      "cltr_cd": "811002",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Débitos de notas fiscais não processadas na apuração",
+      "fundamentacao_legal": "Art. 45",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Ajustes",
+        "dfes_compativeis=NF-e (55), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 131,
+      "cltr_cd": "811003",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Desenquadramento do Simples Nacional",
+      "fundamentacao_legal": "Art. 41",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Ajustes",
+        "dfes_compativeis=NF-e (55), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 136,
+      "cltr_cd": "820005",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Documento com informações de alienação de bens imóveis",
+      "fundamentacao_legal": "Art. 254, § 1º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=Não possui",
+        "tratamento=Tributação em documento específico",
+        "dfes_compativeis=NF-e ABI (77)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 138,
+      "cltr_cd": "830001",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Documento com exclusão da BC da CBS e do IBS de energia elétrica fornecida pela distribuidora à UC",
+      "fundamentacao_legal": "Art 28, parágrafos 3° e 4°",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Exclusão de base de cálculo",
+        "dfes_compativeis=NF-e (55), NF3-e (66)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 171,
+      "cltr_cd": "410029",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operações acobertadas somente pelo ICMS",
+      "fundamentacao_legal": "Art. 4º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 172,
+      "cltr_cd": "410030",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Estorno de crédito por perecimento, deteriorização, roubo, furto ou extravio.",
+      "fundamentacao_legal": "Art. 47, § 6º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 173,
+      "cltr_cd": "410031",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento em período anterior ao início de vigência de incidências de CBS e IBS",
+      "fundamentacao_legal": "Art. 544, VI",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e (55), NF3-e (66), NFAg (75), NFCom (62), NFGas (76)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 175,
+      "cltr_cd": "820008",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Documento com informações de fornecimento de serviço continuado, mas com tributação realizada em fatura anterior",
+      "fundamentacao_legal": "Art. 10, § 3º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Tributação em documento específico",
+        "dfes_compativeis=NF3-e (66), NFAg (75), NFCom (62), NFGas (76)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 176,
+      "cltr_cd": "200053",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de medicamentos registrados na Anvisa, quando  classificados como soros ou vacinas",
+      "fundamentacao_legal": "Art. 146, § 1º, III",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Alíquota zero",
+        "dfes_compativeis=DIR (95), Duimp (96), NF-e (55), NFC-e (65)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 177,
+      "cltr_cd": "400002",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de serviços de transporte público coletivo de passageiros rodoviário e metroviário com medição por quilômetro rodado",
+      "fundamentacao_legal": "Art. 157",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Isenção",
+        "dfes_compativeis=CT-e OS (67)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 178,
+      "cltr_cd": "410032",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Tributos incidentes na operação que não integram a base de cálculo do IBS e da CBS",
+      "fundamentacao_legal": "Art. 12, §2º V",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF3-e (66), NFAg (75), NFCom (62), NFGas (76)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 179,
+      "cltr_cd": "410033",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operações de Fundos de Investimento Imobiliário (FII) e Fundos de Investimento nas Cadeias Produtivas do Agronegócio (Fiagro)",
+      "fundamentacao_legal": "Art. 26, § 5º-A, I e II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF-e ABI (77), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 180,
+      "cltr_cd": "410034",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operações de fundos de investimento",
+      "fundamentacao_legal": "Art. 26, § 5º-A, III",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 181,
+      "cltr_cd": "410035",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento realizado por nanoempreendedor",
+      "fundamentacao_legal": "Art. 26, IV",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=CT-e (57), CT-e OS (67), NF-e (55), NFC-e (65), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 182,
+      "cltr_cd": "550022",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regime Especial de Incentivos para a Produção de Hidrogênio de Baixa Emissão de Carbono (Rehidro)",
+      "fundamentacao_legal": "Art. 106, § 7º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 183,
+      "cltr_cd": "550023",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operações com hidrocarbonetos líquidos derivados de petróleo não combustíveis ou de gás natural, inclusive nafta",
+      "fundamentacao_legal": "Art. 172, § 2º",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Suspensão em operações com hidrocarbonetos líquidos",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 184,
+      "cltr_cd": "820009",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimentos declarados e tributados em outro documento",
+      "fundamentacao_legal": "Art. 60",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Tributação em documento específico",
+        "dfes_compativeis=CT-e OS (67), NF3-e (66), NFAg (75), NFCom (62), NFGas (76), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 185,
+      "cltr_cd": "000005",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Operação com EAC destinado à mistura com gasolina A, mas com saída do biocombustível com destinação diversa",
+      "fundamentacao_legal": "Art. 179, I",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Tributação integral",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 186,
+      "cltr_cd": "200054",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento de bem material pela cooperativa de produção agropecuária a associado não sujeito ao regime regular do IBS e da CBS",
+      "fundamentacao_legal": "Art. 271, § 1º, II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Alíquota zero",
+        "dfes_compativeis=NF-e (55), NFC-e (65), NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 187,
+      "cltr_cd": "221002",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Incorporação imobiliária submetida ao regime especial de tributação",
+      "fundamentacao_legal": "Art. 485, I",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota fixa",
+        "dfes_compativeis=NF-e ABI (77)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 188,
+      "cltr_cd": "221003",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Incorporação imobiliária submetida ao regime especial de tributação",
+      "fundamentacao_legal": "Art. 485, II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota fixa",
+        "dfes_compativeis=NF-e ABI (77)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 189,
+      "cltr_cd": "221004",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Alienação de imóvel decorrente de parcelamento do solo",
+      "fundamentacao_legal": "Art. 486",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota fixa",
+        "dfes_compativeis=NF-e ABI (77)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 190,
+      "cltr_cd": "410036",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Descontos financeiros em nota fatura",
+      "fundamentacao_legal": "Art. 12, §2º III",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=NF3-e (66), NFAg (75), NFCom (62), NFGas (76)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 191,
+      "cltr_cd": "410037",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Importação os bens materiais sem incidência de IBS e CBS",
+      "fundamentacao_legal": "Art. 66, I,III e VII",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Imunidade e não incidência",
+        "dfes_compativeis=DIR (95), Duimp (96)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 192,
+      "cltr_cd": "550024",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regime Tributário para Incentivo à Atividade Naval - Renaval (Art. 107, II)",
+      "fundamentacao_legal": "Art. 107, II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 193,
+      "cltr_cd": "550025",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regime Tributário para Incentivo à Atividade Naval - Renaval (Art. 107, III)",
+      "fundamentacao_legal": "Art. 107, III",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 194,
+      "cltr_cd": "620007",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Perecimento, deteriorização, roubo, furto ou extravio no regime monofásico",
+      "fundamentacao_legal": "Art. 47, § 6º ",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Tributação monofásica sem alíquota",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 195,
+      "cltr_cd": "000006",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Situações tributadas integralmente pelo IBS e CBS realizadas por autônomo",
+      "fundamentacao_legal": "LC 214/2025",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Tributação integral",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 196,
+      "cltr_cd": "200055",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento dos serviços com redução de alíquota de 60% realizado por autônomo",
+      "fundamentacao_legal": "Art. 128, I, II, VIII, IX, X, XI, XII e XIII",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "tratamento=Alíquota reduzida em 60%",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 197,
+      "cltr_cd": "200056",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Fornecimento dos serviços com redução de alíquota de 30% realizado por autônomo",
+      "fundamentacao_legal": "Art. 127",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NBS ou NCM",
+        "anexo_referenciado=91271",
+        "tratamento=Alíquota reduzida em 30%",
+        "dfes_compativeis=NFS-e (91)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 198,
+      "cltr_cd": "400003",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Bagagens",
+      "fundamentacao_legal": "Art. 94 I",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Isenção",
+        "dfes_compativeis=DIR (95), Duimp (96)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 199,
+      "cltr_cd": "400004",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Remessas internacionais",
+      "fundamentacao_legal": "Art. 94 II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Isenção",
+        "dfes_compativeis=DIR (95), Duimp (96)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 200,
+      "cltr_cd": "550026",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regimes de admissão temporária com suspensão total do pagamento dos tributos (ZFM)",
+      "fundamentacao_legal": "Art. 89, § 3º, II",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 201,
+      "cltr_cd": "550027",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regimes de Aperfeiçoamento (Drawback)",
+      "fundamentacao_legal": "Art. 90",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 202,
+      "cltr_cd": "550028",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Regimes de Aperfeiçoamento (Admissão temporária)",
+      "fundamentacao_legal": "Art. 90",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=Duimp (96), NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    },
+    {
+      "cltr_id": 203,
+      "cltr_cd": "550029",
+      "tributos": [
+        "CBS",
+        "IBSMun",
+        "IBSUF"
+      ],
+      "descricao": "Zona de Processamento de Exportação",
+      "fundamentacao_legal": "Art. 102",
+      "inicio_vigencia": "2026-01-01",
+      "fim_vigencia": null,
+      "outras_condicoes_identificadas": [
+        "nomenclatura=NCM",
+        "tratamento=Suspensão",
+        "dfes_compativeis=NF-e (55)"
+      ],
+      "limitacoes_aplicacao": [
+        "Sem vínculo específico em NCM_APLICAVEL: listagem estritamente informativa; não atribuída automaticamente.",
+        "Aplicação depende de verificação das condições legais, subjetivas e operacionais da LC 214/2025."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+# =============================================================================
+# RTC Control Tower — .gitignore
+# Regra de segurança: nunca versionar segredos, bancos oficiais/SQLite,
+# planilhas de clientes, CSVs privados ou relatórios gerados.
+# =============================================================================
+
+# Ambientes virtuais e empacotamento Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Segredos e configurações locais sensíveis
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.streamlit/*.secrets.toml
+supabase/signing_keys.json
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Bancos de dados (incluindo SQLite oficial da Receita Federal)
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.sql.gz
+
+# Planilhas, CSVs e arquivos de dados (bloqueio global por padrão)
+# Não usar exceções genéricas por pasta; liberar apenas arquivos sintéticos
+# ou modelos públicos expressamente autorizados por nome exato.
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.ods
+*.csv
+*.tsv
+*.parquet
+*.feather
+
+# Relatórios, uploads e arquivos temporários
+reports/*
+!reports/.gitkeep
+uploads/
+tmp/
+temp/
+*.tmp
+*.log
+
+# Diretórios vazios e arquivos públicos sintéticos/modelos liberados por nome exato
+!templates/.gitkeep
+!templates/RTC_Control_Tower_Modelo_Importacao.xlsx
+!demo_data/.gitkeep
+!demo_data/synthetic_products.csv
+
+# Arquivos internos de planejamento/governança local (não publicar no GitHub)
+AGENTS.md
+PLANO_EXECUCAO_RTC_CONTROL_TOWER.md
+PROMPT_INICIAL_ANTIGRAVITY.md
+docs/maintenance/archive/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*.log
+*.swp
+*.swo

@@ -1,0 +1,107 @@
+{
+  "single": [
+    {
+      "products": 10,
+      "validate_ms": 10.49,
+      "db_query_ms": 19.15,
+      "excel_gen_ms": 19.32,
+      "total_ms": 48.95,
+      "queries": 1,
+      "output_bytes": 5153
+    },
+    {
+      "products": 50,
+      "validate_ms": 21.78,
+      "db_query_ms": 13.57,
+      "excel_gen_ms": 29.86,
+      "total_ms": 65.21,
+      "queries": 1,
+      "output_bytes": 5972
+    },
+    {
+      "products": 100,
+      "validate_ms": 32.43,
+      "db_query_ms": 14.25,
+      "excel_gen_ms": 50.49,
+      "total_ms": 97.18,
+      "queries": 1,
+      "output_bytes": 6953
+    }
+  ],
+  "concurrent_2_visitors_100_products": {
+    "wall_ms": 221.34,
+    "errors": 0,
+    "runs": [
+      {
+        "products": 100,
+        "validate_ms": 36.76,
+        "db_query_ms": 31.23,
+        "excel_gen_ms": 68.05,
+        "total_ms": 136.04,
+        "queries": 1,
+        "output_bytes": 6953
+      },
+      {
+        "products": 100,
+        "validate_ms": 55.69,
+        "db_query_ms": 18.65,
+        "excel_gen_ms": 67.77,
+        "total_ms": 142.12,
+        "queries": 1,
+        "output_bytes": 6953
+      }
+    ]
+  },
+  "concurrent_5_visitors_100_products": {
+    "wall_ms": 488.16,
+    "errors": 0,
+    "runs": [
+      {
+        "products": 100,
+        "validate_ms": 29.24,
+        "db_query_ms": 118.19,
+        "excel_gen_ms": 153.98,
+        "total_ms": 301.41,
+        "queries": 1,
+        "output_bytes": 6954
+      },
+      {
+        "products": 100,
+        "validate_ms": 92.23,
+        "db_query_ms": 64.98,
+        "excel_gen_ms": 126.5,
+        "total_ms": 283.7,
+        "queries": 1,
+        "output_bytes": 6954
+      },
+      {
+        "products": 100,
+        "validate_ms": 71.1,
+        "db_query_ms": 84.85,
+        "excel_gen_ms": 132.81,
+        "total_ms": 288.76,
+        "queries": 1,
+        "output_bytes": 6954
+      },
+      {
+        "products": 100,
+        "validate_ms": 125.52,
+        "db_query_ms": 88.38,
+        "excel_gen_ms": 80.88,
+        "total_ms": 294.78,
+        "queries": 1,
+        "output_bytes": 6954
+      },
+      {
+        "products": 100,
+        "validate_ms": 64.55,
+        "db_query_ms": 104.93,
+        "excel_gen_ms": 121.35,
+        "total_ms": 290.82,
+        "queries": 1,
+        "output_bytes": 6954
+      }
+    ]
+  },
+  "peak_memory_mb": 3.72
+}

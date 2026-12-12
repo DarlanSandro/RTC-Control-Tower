@@ -1,0 +1,11 @@
+# Dependências sincronizadas com pyproject.toml (fonte principal)
+# Dependências de execução
+streamlit>=1.40.0
+pandas>=2.0.0
+python-dotenv>=1.0.0
+psycopg[binary]>=3.2.0
+openpyxl>=3.1.0
+requests>=2.31.0
+
+# Dependências de desenvolvimento e testes
+pytest>=8.0.0
