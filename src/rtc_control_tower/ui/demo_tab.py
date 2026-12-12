@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 from datetime import date
+import logging
 
 import streamlit as st
+
+logger = logging.getLogger(__name__)
 
 from rtc_control_tower.ingestion import load_public_demo_preview
 from rtc_control_tower.tax_audit import run_batch_audit
@@ -61,10 +64,12 @@ def render_public_demo_tab() -> None:
                         is_synthetic_demo=True,
                     )
             st.session_state["demo_audit_batch"] = batch
-        except Exception:
+        except Exception as exc:
+            logger.exception("Falha ao executar auditoria demonstrativa em rtc_reference")
             st.error(
-                "Não foi possível conectar à base oficial de referências (rtc_reference). "
-                "Verifique se o PostgreSQL configurado está ativo."
+                "Não foi possível conectar à base oficial de referências (`rtc_reference`). "
+                f"Detalhe técnico: `{type(exc).__name__}`. "
+                "Verifique os Secrets (`RTC_DB_DSN`) e os logs em Manage app."
             )
             return
 

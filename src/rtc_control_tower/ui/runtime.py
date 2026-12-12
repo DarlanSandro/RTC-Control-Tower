@@ -47,12 +47,18 @@ def resolve_db_dsn() -> str:
 def open_app_db_connection(*, readonly: bool = False) -> Iterator[psycopg.Connection]:
     """Abre conexão PostgreSQL controlada (read-only para demo pública, transacional para piloto)."""
     dsn = resolve_db_dsn()
-    conn = psycopg.connect(dsn, connect_timeout=5)
+    is_local = "127.0.0.1" in dsn or "localhost" in dsn
+    connect_kwargs: dict[str, object] = {"connect_timeout": 15}
+    if not is_local and "sslmode=" not in dsn.lower():
+        connect_kwargs["sslmode"] = "require"
+
+    conn = psycopg.connect(dsn, **connect_kwargs)
     try:
         if readonly:
             conn.autocommit = True
-            with conn.cursor() as cur:
-                cur.execute("SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY")
+            if is_local:
+                with conn.cursor() as cur:
+                    cur.execute("SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY")
         yield conn
     finally:
         conn.close()
