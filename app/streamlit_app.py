@@ -18,12 +18,14 @@ import streamlit as st
 from rtc_control_tower import __version__
 from rtc_control_tower.config import get_settings
 from rtc_control_tower.ui import render_pilot_tab, render_public_demo_tab
+from rtc_control_tower.ui.runtime import resolve_runtime_env_label
 from rtc_control_tower.ui.theme import apply_tax_tech_theme, render_brand_header
 
 
 def render_app() -> None:
     """Renderiza a interface principal separando Demonstração Pública e Piloto Empresarial."""
     settings = get_settings()
+    env_label = resolve_runtime_env_label()
 
     st.set_page_config(
         page_title=f"{settings.app_name} | Tax.Tech",
@@ -36,10 +38,9 @@ def render_app() -> None:
 
     st.title(settings.app_name)
     st.caption(
-        f"Versão {__version__} • Ambiente: `{settings.app_env}` • "
-        f"Base Tributária Federal: Receita Federal 1.7.3 • "
-        f"IA (Grok): {'Ativa' if settings.xai_enabled else 'Desligada por padrão'} • "
-        f"Calculadora RTC Remota: {'Ativa' if settings.rtc_calculator_enabled else 'Desabilitada no MVP'}"
+        f"Versão {__version__} • Ambiente: `{env_label}` • "
+        "Base Tributária Oficial: Receita Federal 1.7.3 • "
+        "Motor Determinístico: Ativo"
     )
 
     with st.sidebar:

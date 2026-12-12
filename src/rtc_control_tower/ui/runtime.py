@@ -29,6 +29,17 @@ def _read_secret_or_env(key: str, default: str = "") -> str:
     return os.getenv(key, default).strip()
 
 
+def resolve_runtime_env_label() -> str:
+    """Identifica se o app está rodando em Produção (nuvem/banco remoto) ou Local."""
+    env_val = _read_secret_or_env("APP_ENV").lower()
+    if env_val in {"production", "prod"}:
+        return "Produção"
+    dsn = _read_secret_or_env("RTC_DB_DSN") or _read_secret_or_env("DATABASE_URL")
+    if dsn and "127.0.0.1" not in dsn and "localhost" not in dsn:
+        return "Produção"
+    return "Local"
+
+
 def resolve_db_dsn() -> str:
     """Resolve connection string do PostgreSQL sem expor segredos."""
     dsn = _read_secret_or_env("RTC_DB_DSN") or _read_secret_or_env("DATABASE_URL")

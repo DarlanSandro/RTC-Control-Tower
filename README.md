@@ -1,7 +1,7 @@
 # RTC Control Tower — Tax.Tech
 
 > **Auditoria cadastral e inteligência tributária para a Reforma Tributária do Consumo (IBS / CBS / IS — LC 214/2025)**  
-> Desenvolvido por **Darlan Sandro** • Portfólio: **[darlansandro.com.br](https://darlansandro.com.br/)**
+> Desenvolvido por **Darlan Sandro** • Artigo completo do projeto: **[darlansandro.com.br/projeto_rtc_control_tower-pt.html](https://darlansandro.com.br/projeto_rtc_control_tower-pt.html)**
 
 ---
 
@@ -91,5 +91,5 @@ RTC-Control-Tower/
 
 ## Contato & Portfólio
 
-- **Portfólio:** [darlansandro.com.br](https://darlansandro.com.br/)
+- **Artigo completo do projeto:** [darlansandro.com.br/projeto_rtc_control_tower-pt.html](https://darlansandro.com.br/projeto_rtc_control_tower-pt.html)
 - **E-mail:** `darlansandro@hotmail.com` | `gestcontabil@hotmail.com`
