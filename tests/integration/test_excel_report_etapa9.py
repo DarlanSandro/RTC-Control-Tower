@@ -69,8 +69,8 @@ def test_generate_seven_sheet_excel_with_formula_guard_leading_zeros_and_isolati
         # 1. Exatamente as 7 abas do novo modelo executivo
         assert tuple(wb.sheetnames) == REPORT_SHEETS
 
-        # 2. Aba 1 — dProd_Serv: contém Finalidade, zeros à esquerda, formula guard e sugestões
-        ws_dprod = wb["dProd_Serv"]
+        # 2. Aba 1 — Produtos: contém Finalidade, zeros à esquerda, formula guard e sugestões
+        ws_dprod = wb["Produtos"]
         dprod_headers = [ws_dprod.cell(1, c).value for c in range(1, 13)]
         assert "Finalidade" in dprod_headers
         assert "cClassTrib_IVA_Sugerido" in dprod_headers

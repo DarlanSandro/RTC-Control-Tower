@@ -80,7 +80,7 @@ def render_audit_batch_results(
     xlsx_bytes = generate_audit_report_bytes(batch, company_label=company_label)
     file_name = build_report_filename(company_label, batch)
     st.download_button(
-        label="Baixar Relatório Excel Completo (7 abas — dProd_Serv, Resumo, Conferência, Alterados, Revisar, Inconsistências, Fundamentação)",
+        label="Baixar Relatório Excel Completo (7 abas — Produtos, Resumo, Conferência, Alterados, Revisar, Inconsistências, Fundamentação)",
         data=xlsx_bytes,
         file_name=file_name,
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

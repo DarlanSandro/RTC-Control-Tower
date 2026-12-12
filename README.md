@@ -26,7 +26,7 @@ Um mesmo código NCM pode abranger produtos com tratamentos tributários complet
   - Reproduz a crítica técnica oficial `A/E/S` (`NcmAplicavelService.criticar()`), resolve `CST IBS/CBS`, `cClassTrib conferido`, `% redução`, `Enquadramento` e `Anexo/item`.
   - Classifica automaticamente cada divergência por **Impacto Tributário** (*Oportunidade de Redução*, *Ampliação de Benefício* ou *Risco Fiscal — Benefício Indevido*).
 - **Relatório Excel Executivo de 7 Abas:**
-  1. `dProd_Serv` — espelho integral dos itens enviados + `Finalidade` + `cClassTrib_IVA_Sugerido` e `Observacao_Conferencia` com codificação por cores.
+  1. `Produtos` — espelho integral dos itens enviados + `Finalidade` + `cClassTrib_IVA_Sugerido` e `Observacao_Conferencia` com codificação por cores.
   2. `Resumo` — quadro geral, distribuição por `cClassTrib conferido`, de-para `arquivo → conferido` e rastreabilidade normativa (commit e SHA-256 da fonte oficial).
   3. `Conferência` — visão completa (`cClassTrib no arquivo`, `CST IBS/CBS`, `cClassTrib conferido`, `% redução`, `Enquadramento`, `Anexo/item`, `Resultado`, `Status`, `Observação`).
   4. `Alterados` — itens divergentes com classificação de `Impacto Tributário`.

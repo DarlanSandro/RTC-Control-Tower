@@ -16,7 +16,7 @@ from rtc_control_tower.security.formula_guard import sanitize_excel_cell
 from rtc_control_tower.tax_audit.models import AuditBatchResult
 
 REPORT_SHEETS: tuple[str, ...] = (
-    "dProd_Serv",
+    "Produtos",
     "Resumo",
     "Conferência",
     "Alterados",
@@ -133,10 +133,10 @@ def build_audit_report_workbook(
     wb = Workbook()
 
     # =========================================================================
-    # Aba 1: dProd_Serv (todos os itens enviados + Finalidade + cClassTrib sugerido/obs)
+    # Aba 1: Produtos (todos os itens enviados + Finalidade + cClassTrib sugerido/obs)
     # =========================================================================
     ws_dprod = wb.active
-    ws_dprod.title = "dProd_Serv"
+    ws_dprod.title = "Produtos"
     dprod_headers = (
         "Código",
         "EAN",
@@ -314,7 +314,7 @@ def build_audit_report_workbook(
     # Bloco 4: Notas e rastreabilidade
     notas = [
         (
-            "Cores (dProd_Serv e Conferência)",
+            "Cores (Produtos e Conferência)",
             "Verde = estava em branco e foi preenchido; Salmão = alterado em relação ao arquivo; Amarelo = revisar.",
         ),
         (
