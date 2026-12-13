@@ -111,7 +111,7 @@ def render_pilot_tab() -> None:
         try:
             q_status = auth_client.get_daily_quota_status(session)
             st.metric(
-                "Análises restantes hoje (America/Bahia)",
+                "Análises restantes hoje (Horário de Brasília)",
                 f"{q_status.remaining} / {q_status.daily_limit}",
             )
         except SupabaseAuthError:
@@ -236,7 +236,7 @@ def render_pilot_tab() -> None:
 
             quota_exhausted = q_status is not None and q_status.remaining <= 0
             if quota_exhausted:
-                st.error("Você atingiu o limite diário de 3 análises confirmadas (fuso America/Bahia).")
+                st.error("Você atingiu o limite diário de 3 análises confirmadas (Horário de Brasília).")
 
             if st.button(
                 "Confirmar e Executar Auditoria (Consome 1 cota diária)",
