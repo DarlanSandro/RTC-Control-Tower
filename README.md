@@ -1,7 +1,7 @@
 # RTC Control Tower — Tax.Tech
 
 > **Auditoria cadastral e inteligência tributária para a Reforma Tributária do Consumo (IBS / CBS / IS — LC 214/2025)**  
-> Desenvolvido por **Darlan Sandro** • Artigo completo do projeto: **[darlansandro.com.br/projeto_rtc_control_tower-pt.html](https://darlansandro.com.br/projeto_rtc_control_tower-pt.html)**
+> Desenvolvido por **Darlan Sandro** • Artigo completo: **[darlansandro.com.br/projeto_rtc_control_tower-pt.html](https://darlansandro.com.br/projeto_rtc_control_tower-pt.html)** • App ao vivo: **[rtc-control-tower.streamlit.app](https://rtc-control-tower.streamlit.app)**
 
 ---
 
@@ -37,7 +37,7 @@ Um mesmo código NCM pode abranger produtos com tratamentos tributários complet
   - Isolamento por `tenant_id` e Row Level Security (RLS) por papel (`viewer`, `analyst`, `admin`) no schema `rtc_app`.
   - Proteção de upload contra macros VBA, links externos, *zip bomb* e assinatura binária falsificada (`xlsx_guard.py`).
   - Proteção contra *formula injection* (`=`, `+`, `-`, `@`) na exportação Excel (`formula_guard.py`).
-  - Cota atômica diária no banco (`America/Bahia`) e modo **Demonstração Pública** com 24 produtos sintéticos/anonimizados.
+  - Cota atômica diária no banco (no fuso horário configurado no banco) e modo **Demonstração Pública** com 24 produtos sintéticos/anonimizados.
 
 ---
 
@@ -89,7 +89,15 @@ RTC-Control-Tower/
 
 ---
 
+## Escopo Público × Local Studio (Privado)
+
+- **Neste repositório (aberto):** núcleo web completo em Streamlit, pipeline ETL e reconciliador canônico da base oficial RFB `1.7.3`, migrations PostgreSQL/Supabase com RLS multi-tenant, motor determinístico de auditoria, exportador Excel de 7 abas e suíte de testes automatizados.
+- **Local Studio Desktop (privado / consultoria, 100% offline):** aplicação desktop voltada a catálogos extensos (até `100.000` itens) sem envio de dados comerciais à nuvem, incorporando leitura acelerada (`Calamine`/`XlsxWriter`), atualização automatizada da base RFB, conectores somente leitura para ERPs em SQL Server e camada de Machine Learning offline em GPU (**Laya Multilingual + TF-IDF + Regressão Logística Multinomial**, subordinada à trava fiscal determinística da RFB `1.7.3`) com ciclo incremental *Human-in-the-Loop*. Por envolver conectores de ERP e modelos calibrados sob privacidade LGPD, essa camada permanece em ambiente local privado.
+
+---
+
 ## Contato & Portfólio
 
 - **Artigo completo do projeto:** [darlansandro.com.br/projeto_rtc_control_tower-pt.html](https://darlansandro.com.br/projeto_rtc_control_tower-pt.html)
+- **Demonstração Web gratuita (Streamlit):** [rtc-control-tower.streamlit.app](https://rtc-control-tower.streamlit.app)
 - **E-mail:** `darlansandro@hotmail.com` | `gestcontabil@hotmail.com`
